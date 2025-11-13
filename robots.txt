@@ -1,0 +1,4 @@
+User-agent: *
+Sitemap: https://privatestater.com/sitemap.xml
+Allow: /
+Disallow: /api/
