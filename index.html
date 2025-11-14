@@ -41,7 +41,7 @@
             body {
                 margin: 0;
                 font-family: "Segoe UI", sans-serif;
-                background-color: #151515;
+                background-color: #0f0f0f;
                 color: #fff;
                 line-height: 1.6;
             }
@@ -178,7 +178,7 @@
                 margin-top: 10px;
                 transform: perspective(800px) rotateX(8deg);
                 transform-style: preserve-3d;
-                box-shadow: 0 1px 80px rgba(0, 166, 255, 0.5);
+                box-shadow: 0 1px 160px rgba(19, 137, 250, 0.5);
                 transition: transform 0.6s ease, box-shadow 0.6s ease;
             }
             .hero-screenshot img.interactive-tilt {
@@ -204,16 +204,6 @@
                 margin: 0 10px;
             }
 
-            .comparison {
-                margin-top: 100px;
-            }
-
-            .comparison h2 {
-                color: dodgerblue;
-                text-align: center;
-                margin-bottom: 40px;
-            }
-
             .glow-text {
                 background: linear-gradient(120deg, #1e90ff, #4facfe, #1e90ff);
                 background-size: 200% auto;
@@ -230,22 +220,6 @@
                 100% {
                     background-position: -200% center;
                 }
-            }
-
-            .icon-check,
-            .icon-x {
-                width: 20px;
-                height: 20px;
-                vertical-align: -4px;
-                margin-right: 4px;
-            }
-            .icon-x {
-                filter: none;
-                stroke: #ff4d4f;
-            }
-            .icon-check {
-                filter: none;
-                stroke: #3cb371;
             }
         </style>
     </head>
@@ -316,7 +290,7 @@
                     heroImg.classList.add("interactive-tilt");
                 } else {
                     heroImg.style.transform = "perspective(800px) rotateX(8deg)";
-                    heroImg.style.boxShadow = "0 1px 80px rgba(0,166,255,0.5)";
+                    heroImg.style.boxShadow = "0 1px 160px rgba(19,137,250,0.5)";
                     isFlat = false;
                     heroImg.classList.remove("interactive-tilt");
                 }
