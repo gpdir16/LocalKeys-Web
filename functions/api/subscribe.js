@@ -8,7 +8,7 @@ export async function onRequestPost(context) {
         }
 
         // 중복 확인
-        const existing = await context.env.WAITLIST.get(email);
+        const existing = await context.env.KV.get(email);
         if (existing) {
             return new Response(JSON.stringify({ error: "This email is already registered" }), { status: 409, headers: { "Content-Type": "application/json" } });
         }
@@ -16,11 +16,11 @@ export async function onRequestPost(context) {
         // KV에 저장 (key: email, value: 사용자 정보)
         const userData = {
             email,
-            name: name || "",
+            name,
             timestamp: new Date().toISOString(),
         };
 
-        await context.env.WAITLIST.put(email, JSON.stringify(userData));
+        await context.env.KV.put(email, JSON.stringify(userData));
 
         return new Response(JSON.stringify({ success: true, message: "Thanks!" }), { status: 200, headers: { "Content-Type": "application/json" } });
     } catch (error) {
