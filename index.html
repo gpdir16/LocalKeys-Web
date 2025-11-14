@@ -245,7 +245,56 @@
                     LocalKeys protects your secrets using a local, encrypted vault.<br />
                     No program can access your secrets without your approval.
                 </p>
-                <button onclick="location.href='/dashboard'" class="btn">Download - Mac & Windows</button>
+
+                <!-- 폼 시작 -->
+                <h2>Get notified when LocalKeys launches</h2>
+
+                <form id="waitlist-form">
+                    <input type="text" name="name" placeholder="Name" required />
+                    <input type="email" name="email" placeholder="Email" required />
+                    <button type="submit">Submit</button>
+                    <p id="message"></p>
+                </form>
+
+                <script>
+                    const form = document.querySelector("#waitlist-form");
+                    const message = document.querySelector("#message");
+
+                    form.addEventListener("submit", async (e) => {
+                        e.preventDefault();
+
+                        const formData = {
+                            name: form.name.value,
+                            email: form.email.value,
+                        };
+
+                        try {
+                            const response = await fetch("/api/subscribe", {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify(formData),
+                            });
+
+                            const result = await response.json();
+
+                            if (response.ok) {
+                                message.textContent = result.message;
+                                message.style.color = "green";
+                                form.reset();
+                            } else {
+                                message.textContent = result.error;
+                                message.style.color = "red";
+                            }
+                        } catch (error) {
+                            message.textContent = "An error occurred";
+                            message.style.color = "red";
+                        }
+                    });
+                </script>
+                <!-- 폼 끝 -->
+
+                <!--<button onclick="location.href='/dashboard'" class="btn">Download - Mac & Windows</button>-->
+
                 <section class="hero-screenshot">
                     <img id="hero-preview-img" src="/assets/preview/1.png" alt="LocalKeys app preview" />
                 </section>
