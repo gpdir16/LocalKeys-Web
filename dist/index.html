@@ -221,6 +221,32 @@
                     background-position: -200% center;
                 }
             }
+
+            .notibox {
+                background: rgba(255, 255, 255, 0.05);
+                padding: 10px 30px;
+                border-radius: 25px;
+            }
+
+            .notibox input {
+                background: rgba(255, 255, 255, 0.1);
+                border: none;
+                padding: 10px;
+                border-radius: 20px;
+                margin-right: 10px;
+            }
+
+            .notibox button {
+                background: dodgerblue;
+                border: none;
+                padding: 10px 30px;
+                border-radius: 20px;
+                cursor: pointer;
+            }
+
+            .notibox button:hover {
+                background: rgba(19, 137, 250, 0.8);
+            }
         </style>
     </head>
 
@@ -247,14 +273,16 @@
                 </p>
 
                 <!-- 폼 시작 -->
-                <h2>Get notified when LocalKeys launches</h2>
+                <div class="notibox">
+                    <h2>Get notified when LocalKeys launches</h2>
 
-                <form id="waitlist-form">
-                    <input type="text" name="name" placeholder="Name" required />
-                    <input type="email" name="email" placeholder="Email" required />
-                    <button type="submit">Submit</button>
-                    <p id="message"></p>
-                </form>
+                    <form id="waitlist-form">
+                        <input type="text" name="name" placeholder="Name" required />
+                        <input type="email" name="email" placeholder="Email" required />
+                        <button type="submit">Submit</button>
+                        <p id="message"></p>
+                    </form>
+                </div>
 
                 <script>
                     const form = document.querySelector("#waitlist-form");
