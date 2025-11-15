@@ -17,7 +17,7 @@ a {
 }
 
 .container {
-    max-width: 960px;
+    max-width: 1000px;
     margin: 0 auto;
     padding-top: 60px;
 }
@@ -33,7 +33,7 @@ a {
 }
 
 .header-content {
-    max-width: 960px;
+    max-width: 1000px;
     margin: 0 auto;
     display: flex;
     justify-content: space-between;
@@ -192,7 +192,7 @@ a {
 }
 
 .footer-content {
-    max-width: 960px;
+    max-width: 1000px;
     margin: 0 auto;
 }
 
