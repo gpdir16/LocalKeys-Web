@@ -37,10 +37,12 @@
         </script>
         <script src="https://privatestater.com/privatestater.js"></script>
 
+        <link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css">
+
         <style>
             body {
                 margin: 0;
-                font-family: "Segoe UI", sans-serif;
+                font-family: D2Coding, 'D2 coding', monospace;
                 background-color: #0f0f0f;
                 color: #fff;
                 line-height: 1.6;
@@ -114,7 +116,7 @@
                 padding: 15px 30px;
                 font-size: 1em;
                 border: none;
-                border-radius: 25px;
+                border-radius: 5px;
                 cursor: pointer;
             }
 
@@ -129,7 +131,7 @@
                 flex: 1 1 45%;
                 background-color: #202020;
                 padding: 20px;
-                border-radius: 25px;
+                border-radius: 5px;
             }
 
             .feature h3 {
@@ -158,7 +160,7 @@
             }
 
             .hero > p:nth-child(2) {
-                padding-bottom: 40px;
+                padding-bottom: 80px;
             }
 
             .testimonial .quote-author {
@@ -205,12 +207,12 @@
             }
 
             .glow-text {
-                background: linear-gradient(120deg, #1e90ff, #4facfe, #1e90ff);
+                background: linear-gradient(120deg, #1e90ff, #1e90ff, #94d4ff, #1e90ff, #1e90ff);
                 background-size: 200% auto;
                 color: transparent;
                 background-clip: text;
                 -webkit-background-clip: text;
-                animation: shine 3s linear infinite;
+                animation: shine 5s linear infinite;
             }
 
             @keyframes shine {
@@ -225,33 +227,39 @@
             .notibox {
                 background: rgba(255, 255, 255, 0.05);
                 padding: 10px 30px;
-                border-radius: 25px;
+                border-radius: 5px;
             }
 
             .notibox input {
                 background: rgba(255, 255, 255, 0.1);
                 border: none;
                 padding: 10px;
-                border-radius: 20px;
+                border-radius: 5px;
                 margin-right: 10px;
+                width: 41%;
             }
 
             .notibox button {
                 background: dodgerblue;
                 border: none;
                 padding: 10px 30px;
-                border-radius: 20px;
+                border-radius: 5px;
                 cursor: pointer;
             }
 
             .notibox button:hover {
                 background: rgba(19, 137, 250, 0.8);
             }
+
+            .notibox h2 {
+                font-size: 30px;
+                margin: 20px 0;
+            }
         </style>
     </head>
 
     <body>
-        <script src="https://privatestater.com/assets/productbar/embed.js"></script>
+        <script src="https://id.privatestater.com/share/productsbar.js"></script>
         <header class="site-header">
             <div class="header-content">
                 <div class="logo">LocalKeys</div>
@@ -274,12 +282,12 @@
 
                 <!-- 폼 시작 -->
                 <div class="notibox">
-                    <h2>Get notified when LocalKeys launches</h2>
+                    <h2><span class="glow-text">Get early access</span> and enjoy a 50% discount.</h2>
 
                     <form id="waitlist-form">
                         <input type="text" name="name" placeholder="Name" required />
-                        <input type="email" name="email" placeholder="Email" required />
-                        <button type="submit">Submit</button>
+                        <input type="email" name="email" placeholder="Email@example.com" required />
+                        <button type="submit">Join</button>
                         <p id="message"></p>
                     </form>
                 </div>
