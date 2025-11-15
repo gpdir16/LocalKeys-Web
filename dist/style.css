@@ -118,7 +118,7 @@ a {
 .feature {
     flex: 1 1 45%;
     background-color: #202020;
-    padding: 20px;
+    padding: 5px 19px;
     border: 1px solid var(--color-border);
 }
 
