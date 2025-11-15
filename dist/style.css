@@ -241,3 +241,28 @@ a {
     font-size: 30px;
     margin: 20px 0;
 }
+
+.pricing-cards {
+    display: flex;
+    gap: 30px;
+    margin: 0 auto;
+    margin-top: -60px;
+}
+
+.pricing-card {
+    background: #202020;
+    border: 1px solid #3c3c3c;
+    padding: 40px;
+    flex: 1;
+    padding-top: 20px;
+}
+
+.price-amount {
+    font-size: 3em;
+    color: dodgerblue;
+    margin: 40px 0;
+}
+
+.feature-check {
+    color: #4ade80;
+}
