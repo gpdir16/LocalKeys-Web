@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <link rel="icon" type="image/x-icon" href="assets/icons/icon.png" />
+        <link rel="icon" type="image/x-icon" href="assets/logo/icon.png" />
         <title>LocalKeys - Local-based secret manager</title>
         <meta
             name="description"
@@ -37,237 +37,29 @@
         </script>
         <script src="https://privatestater.com/privatestater.js"></script>
 
-        <link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css">
-
-        <style>
-            body {
-                margin: 0;
-                font-family: D2Coding, 'D2 coding', monospace;
-                background-color: #0f0f0f;
-                color: #fff;
-                line-height: 1.6;
-            }
-
-            a {
-                color: dodgerblue;
-                text-decoration: none;
-            }
-
-            .container {
-                max-width: 960px;
-                margin: 0 auto;
-                padding: 40px 60px;
-                padding-top: 80px;
-            }
-            .site-header {
-                position: fixed;
-                top: 0;
-                width: 100%;
-                background-color: rgba(26, 26, 26, 0.75);
-                border-bottom: 1px solid #333;
-                z-index: 1000;
-                backdrop-filter: blur(10px);
-                -webkit-backdrop-filter: blur(10px);
-            }
-
-            .header-content {
-                max-width: 960px;
-                margin: 0 auto;
-                padding: 15px 20px;
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-            }
-
-            .logo {
-                font-weight: bold;
-                font-size: 1.2em;
-                color: dodgerblue;
-            }
-
-            .site-header nav a {
-                margin-left: 20px;
-                color: #ccc;
-                text-decoration: none;
-                font-size: 0.95em;
-            }
-
-            .site-header nav a:hover {
-                color: dodgerblue;
-            }
-
-            .hero {
-                padding: 100px 0 60px;
-            }
-
-            .hero h1 {
-                font-size: 2.8em;
-                margin-bottom: 20px;
-            }
-
-            .hero p {
-                font-size: 1.3em;
-            }
-
-            .btn {
-                background-color: dodgerblue;
-                color: #fff;
-                padding: 15px 30px;
-                font-size: 1em;
-                border: none;
-                border-radius: 5px;
-                cursor: pointer;
-            }
-
-            .features {
-                display: flex;
-                flex-wrap: wrap;
-                justify-content: space-between;
-                gap: 20px;
-            }
-
-            .feature {
-                flex: 1 1 45%;
-                background-color: #202020;
-                padding: 20px;
-                border-radius: 5px;
-            }
-
-            .feature h3 {
-                color: dodgerblue;
-                margin-bottom: 10px;
-            }
-
-            .testimonial {
-                margin-top: 60px;
-                text-align: center;
-                font-size: 1.1em;
-                font-style: italic;
-                position: relative;
-            }
-
-            .testimonial .quote-mark {
-                font-size: 5em;
-                color: dodgerblue;
-                line-height: 1;
-                margin-bottom: -40px;
-            }
-
-            .testimonial p {
-                margin: 0;
-                font-size: 1.6em;
-            }
-
-            .hero > p:nth-child(2) {
-                padding-bottom: 80px;
-            }
-
-            .testimonial .quote-author {
-                margin-top: 20px;
-                font-style: normal;
-                color: #ccc;
-            }
-
-            .hero-screenshot {
-                margin-top: 120px;
-                perspective: 800px;
-            }
-
-            .hero-screenshot img {
-                max-width: 100%;
-                border-radius: 15px;
-                margin-top: 10px;
-                transform: perspective(800px) rotateX(8deg);
-                transform-style: preserve-3d;
-                box-shadow: 0 1px 160px rgba(19, 137, 250, 0.5);
-                transition: transform 0.6s ease, box-shadow 0.6s ease;
-            }
-            .hero-screenshot img.interactive-tilt {
-                transition: transform 0.2s ease, box-shadow 0.6s ease;
-                will-change: transform;
-            }
-
-            .integrations {
-                margin-top: 80px;
-                text-align: center;
-            }
-
-            .footer {
-                margin-top: 100px;
-                padding: 40px 20px;
-                border-top: 1px solid #333;
-                text-align: center;
-                font-size: 0.9em;
-                color: #aaa;
-            }
-
-            .footer a {
-                margin: 0 10px;
-            }
-
-            .glow-text {
-                background: linear-gradient(120deg, #1e90ff, #1e90ff, #94d4ff, #1e90ff, #1e90ff);
-                background-size: 200% auto;
-                color: transparent;
-                background-clip: text;
-                -webkit-background-clip: text;
-                animation: shine 5s linear infinite;
-            }
-
-            @keyframes shine {
-                0% {
-                    background-position: 200% center;
-                }
-                100% {
-                    background-position: -200% center;
-                }
-            }
-
-            .notibox {
-                background: rgba(255, 255, 255, 0.05);
-                padding: 10px 30px;
-                border-radius: 5px;
-            }
-
-            .notibox input {
-                background: rgba(255, 255, 255, 0.1);
-                border: none;
-                padding: 10px;
-                border-radius: 5px;
-                margin-right: 10px;
-                width: 41%;
-            }
-
-            .notibox button {
-                background: dodgerblue;
-                border: none;
-                padding: 10px 30px;
-                border-radius: 5px;
-                cursor: pointer;
-            }
-
-            .notibox button:hover {
-                background: rgba(19, 137, 250, 0.8);
-            }
-
-            .notibox h2 {
-                font-size: 30px;
-                margin: 20px 0;
-            }
-        </style>
+        <link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css" />
+        <link rel="stylesheet" href="/style.css" />
     </head>
 
     <body>
-        <script src="https://id.privatestater.com/share/productsbar.js"></script>
+        <!--<script src="https://id.privatestater.com/share/productsbar.js"></script>-->
+
         <header class="site-header">
             <div class="header-content">
-                <div class="logo">LocalKeys</div>
-                <nav>
-                    <a href="/">About</a>
-                    <a href="mailto:stater@privatestater.com">Support</a>
-                </nav>
+                <div class="tabs-container">
+                    <a href="/" class="tab-link">
+                        <div class="tab active"><img src="/assets/logo/icon.png" class="tab-icon" alt="Logo" />LocalKeys</div>
+                    </a>
+                    <a href="/pricing" class="tab-link">
+                        <div class="tab">Pricing</div>
+                    </a>
+                    <a href="mailto:stater@privatestater.com" class="tab-link">
+                        <div class="tab">Support</div>
+                    </a>
+                </div>
             </div>
         </header>
+
         <div class="container">
             <section class="hero">
                 <h1>
