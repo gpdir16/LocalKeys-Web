@@ -11,11 +11,6 @@ body {
     line-height: 1.6;
 }
 
-a {
-    color: dodgerblue;
-    text-decoration: none;
-}
-
 .container {
     max-width: 1000px;
     margin: 0 auto;
@@ -83,6 +78,20 @@ a {
 .tab-link {
     text-decoration: none;
     color: inherit;
+}
+
+/* 텍스트 */
+a {
+    color: dodgerblue;
+    text-decoration: none;
+}
+
+.subtitle {
+    color: dodgerblue;
+    text-align: center;
+    font-size: 40px;
+    margin: 20px 0;
+    margin-top: 60px;
 }
 
 /* 랜딩 */
@@ -296,4 +305,58 @@ a {
 
 .feature-check {
     color: #4ade80;
+}
+
+/* 이미지 박스 */
+.image-boxes-container {
+    display: flex;
+    gap: 20px;
+}
+
+.image-box {
+    flex: 1;
+    background-color: #202020;
+    border: 1px solid var(--color-border);
+    padding: 5px 19px;
+}
+
+.image-box img {
+    width: calc(100% + 38px);
+    height: 200px;
+    object-fit: cover;
+    margin: -5px -19px 0 -19px;
+    cursor: zoom-in;
+}
+
+.image-box h3 {
+    color: dodgerblue;
+}
+
+/* 이미지 모달 */
+.image-modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.image-modal img {
+    margin: 5% auto;
+    display: block;
+    max-width: 70%;
+    max-height: 70%;
+}
+
+.image-modal span {
+    position: absolute;
+    top: 20px;
+    right: 35px;
+    color: #fff;
+    font-size: 40px;
+    cursor: pointer;
 }

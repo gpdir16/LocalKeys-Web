@@ -127,6 +127,7 @@
                 </section>
             </section>
 
+            <h2 class="subtitle">Why LocalKeys?</h2>
             <section class="features">
                 <div class="feature">
                     <h3>🖥️ Local-first</h3>
@@ -146,11 +147,38 @@
                 </div>
             </section>
 
+            <h2 class="subtitle">Features</h2>
+            <section class="image-boxes">
+                <div class="image-boxes-container">
+                    <div class="image-box">
+                        <img src="/assets/preview/2.png" alt="LocalKeys Interface" />
+                        <h3>Needs Your Approval</h3>
+                        <p>For another process to use your secrets, it needs your approval.<br />This helps protect your secrets from malicious programs.</p>
+                    </div>
+                    <div class="image-box">
+                        <img src="/assets/preview/3.png" alt="Environment Variables Management" />
+                        <h3>GUI or CLI</h3>
+                        <p>You can use it wherever you want, whether in a GUI or a CLI.<br />That means you can use it with any IDE!</p>
+                    </div>
+                    <div class="image-box">
+                        <img src="/assets/preview/4.png" alt="Developer Integration" />
+                        <h3>Development Environment</h3>
+                        <p>You can securely run commands like "npm start" via LocalKeys.<br>There's no need to modify your existing development environment.</p>
+                    </div>
+                </div>
+            </section>
+
             <section class="testimonial">
                 <div class="quote-mark">“</div>
                 <p>Using LocalKeys has reduced my fear of secret leaks and the hassle of managing scattered env files.</p>
                 <div class="quote-author">— Kim, Solo Developer</div>
             </section>
+        </div>
+
+        <!-- 이미지 모달 -->
+        <div id="image-modal" class="image-modal">
+            <span class="modal-close">&times;</span>
+            <img class="modal-content" id="modal-image" />
         </div>
 
         <footer class="footer">
@@ -199,6 +227,44 @@
             heroImg.addEventListener("mouseleave", () => {
                 if (!isFlat) return;
                 heroImg.style.transform = "none";
+            });
+
+            // 이미지 모달 기능
+            const modal = document.getElementById("image-modal");
+            const modalImg = document.getElementById("modal-image");
+            const modalClose = document.querySelector(".modal-close");
+            const imageBoxImages = document.querySelectorAll(".image-box img");
+
+            // 이미지 박스의 모든 이미지에 클릭 이벤트 추가
+            imageBoxImages.forEach((img) => {
+                img.addEventListener("click", function () {
+                    modal.style.display = "block";
+                    modalImg.src = this.src;
+                    modalImg.alt = this.alt;
+                    document.body.style.overflow = "hidden"; // 스크롤 방지
+                });
+            });
+
+            // 닫기 버튼 클릭 시 모달 닫기
+            modalClose.addEventListener("click", function () {
+                modal.style.display = "none";
+                document.body.style.overflow = "auto"; // 스크롤 복원
+            });
+
+            // 모달 배경 클릭 시 모달 닫기
+            modal.addEventListener("click", function (e) {
+                if (e.target === modal) {
+                    modal.style.display = "none";
+                    document.body.style.overflow = "auto"; // 스크롤 복원
+                }
+            });
+
+            // ESC 키 누르면 모달 닫기
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape" && modal.style.display === "block") {
+                    modal.style.display = "none";
+                    document.body.style.overflow = "auto"; // 스크롤 복원
+                }
             });
         </script>
     </body>
