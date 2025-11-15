@@ -19,8 +19,7 @@ a {
 .container {
     max-width: 960px;
     margin: 0 auto;
-    padding: 40px 60px;
-    padding-top: 80px;
+    padding-top: 60px;
 }
 
 /* VSCode 네비게이션 바 */
@@ -240,8 +239,7 @@ a {
     border: none;
     padding: 10px;
     margin-right: 10px;
-    max-width: 250px;
-    width: 100%;
+    width: 35%;
     color: #fff;
 }
 
@@ -251,6 +249,7 @@ a {
     padding: 10px 30px;
     cursor: pointer;
     color: #fff;
+    width: 190px;
 }
 
 .notibox button:hover {
