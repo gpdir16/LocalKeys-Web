@@ -230,26 +230,37 @@ a {
 /* waitlist */
 .notibox {
     background: rgba(255, 255, 255, 0.05);
-    padding: 10px 30px;
+    padding: 5px 30px 30px 30px;
     border: 1px solid var(--color-border);
+}
+
+.notibox form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
 }
 
 .notibox input {
     background: rgba(255, 255, 255, 0.1);
     border: none;
-    padding: 10px;
-    margin-right: 10px;
-    width: 35%;
+    padding: 15px;
     color: #fff;
+    flex: 1;
+    min-width: 200px;
+    box-sizing: border-box;
+    font-size: 15px;
 }
 
 .notibox button {
     background: dodgerblue;
     border: none;
-    padding: 10px 30px;
+    padding: 15px 30px;
     cursor: pointer;
     color: #fff;
-    width: 190px;
+    flex-shrink: 0;
+    width: 200px;
+    font-size: 15px;
 }
 
 .notibox button:hover {
