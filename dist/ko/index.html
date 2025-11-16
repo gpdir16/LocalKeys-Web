@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/x-icon" href="assets/logo/icon.png" />
+        <title>LocalKeys - 로컬 기반 시크릿 관리자</title>
+        <meta
+            name="description"
+            content=".env 파일을 노출된 상태로 두지 말고 LocalKeys에 비밀 정보를 안전하게 저장하세요. LocalKeys는 비밀 정보를 로컬에 암호화하여 저장하므로 개발 중에 사용하기 쉽고, 사용자 권한 없이는 다른 프로세스가 접근할 수 없도록 막아줍니다."
+        />
+
+        <link rel="canonical” href="https://localkeys.privatestater.com/ko/">
+
+        <!-- Open Graph Meta Tags -->
+        <meta property="og:title" content="LocalKeys - 로컬 기반 시크릿 관리자" />
+        <meta
+            property="og:description"
+            content=".env 파일을 노출된 상태로 두지 말고 LocalKeys에 비밀 정보를 안전하게 저장하세요. LocalKeys는 비밀 정보를 로컬에 암호화하여 저장하므로 개발 중에 사용하기 쉽고, 사용자 권한 없이는 다른 프로세스가 접근할 수 없도록 막아줍니다."
+        />
+        <meta property="og:image" content="https://localkeys.privatestater.com/assets/og.png" />
+        <meta property="og:url" content="https://localkeys.privatestater.com" />
+        <meta property="og:type" content="website" />
+
+        <!-- Twitter Card Meta Tags -->
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content="LocalKeys - 로컬 기반 시크릿 관리자" />
+        <meta
+            name="twitter:description"
+            content=".env 파일을 노출된 상태로 두지 말고 LocalKeys에 비밀 정보를 안전하게 저장하세요. LocalKeys는 비밀 정보를 로컬에 암호화하여 저장하므로 개발 중에 사용하기 쉽고, 사용자 권한 없이는 다른 프로세스가 접근할 수 없도록 막아줍니다."
+        />
+        <meta name="twitter:image" content="https://localkeys.privatestater.com/assets/og.png" />
+
+        <!--PrivateStater-Getter-->
+        <script>
+            window.PrivateStaterConfig = { prstUser: "gpdir16", prstSite: "LocalKeys" };
+        </script>
+        <script src="https://privatestater.com/privatestater.js"></script>
+
+        <link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css" />
+        <link rel="stylesheet" href="/style.css" />
+    </head>
+
+    <body>
+        <!--<script src="https://id.privatestater.com/share/productsbar.js"></script>-->
+
+        <header class="site-header">
+            <div class="header-content">
+                <div class="tabs-container">
+                    <a href="/ko" class="tab-link">
+                        <div class="tab active"><img src="/assets/logo/icon.png" class="tab-icon" alt="Logo" />LocalKeys</div>
+                    </a>
+                    <a href="/ko/pricing" class="tab-link">
+                        <div class="tab">가격</div>
+                    </a>
+                    <a href="mailto:stater@privatestater.com" class="tab-link">
+                        <div class="tab">지원</div>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <section class="hero">
+                <h1>
+                    .env에게 작별 인사를 하세요<br />
+                    <span class="glow-text">이젠 시크릿 관리자 LocalKeys를 사용하세요</span>
+                </h1>
+                <p>
+                    LocalKeys는 암호화된 로컬 금고를 통해 시크릿을 보호합니다.<br />
+                    그 어떤 프로세스도 승인 없이 시크릿을 사용할수 없습니다.
+                </p>
+
+                <!-- 폼 시작 -->
+                <div class="notibox">
+                    <h2><span class="glow-text">출시시 알림을 받고</span> 덤으로 50% 할인도 받으세요</h2>
+
+                    <form id="waitlist-form">
+                        <input type="text" name="name" placeholder="이름" required />
+                        <input type="email" name="email" placeholder="이메일@example.com" required />
+                        <button type="submit">가입 →</button>
+                        <p id="message"></p>
+                    </form>
+
+                    <!-- 할인 혜택 박스 -->
+                    <div class="discount-benefits">
+                        <div class="discount-timeline">
+                            <div class="progress-line"></div>
+
+                            <div class="timeline-item regular">
+                                <div class="timeline-content">
+                                    <div class="tier-title">첫 2명</div>
+                                    <div class="discount-percent">60% 할인</div>
+                                    <p>첫 사용자 혜택</p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item t10">
+                                <div class="timeline-content">
+                                    <div class="tier-title">첫 10명</div>
+                                    <div class="discount-percent">50% 할인</div>
+                                    <p>얼리버드 혜택</p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item regular">
+                                <div class="timeline-content">
+                                    <div class="tier-title">출시 전</div>
+                                    <div class="discount-percent">30% 할인</div>
+                                    <p>정식 출시 전</p>
+                                </div>
+                            </div>
+
+                            <div class="timeline-item regular">
+                                <div class="timeline-content">
+                                    <div class="tier-title">출시 후</div>
+                                    <div class="discount-percent">정식 가격</div>
+                                    <p>할인 없이 정가만 제공</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <script>
+                    const form = document.querySelector("#waitlist-form");
+                    const message = document.querySelector("#message");
+
+                    form.addEventListener("submit", async (e) => {
+                        e.preventDefault();
+
+                        const formData = {
+                            name: form.name.value,
+                            email: form.email.value,
+                        };
+
+                        try {
+                            const response = await fetch("/api/subscribe", {
+                                method: "POST",
+                                headers: { "Content-Type": "application/json" },
+                                body: JSON.stringify(formData),
+                            });
+
+                            const result = await response.json();
+
+                            if (response.ok) {
+                                message.textContent = result.message;
+                                message.style.color = "green";
+                                form.reset();
+                            } else {
+                                message.textContent = result.error;
+                                message.style.color = "red";
+                            }
+                        } catch (error) {
+                            message.textContent = "죄송합니다. 서버 연결중 오류가 발생했습니다.";
+                            message.style.color = "red";
+                        }
+                    });
+                </script>
+                <!-- 폼 끝 -->
+
+                <!--<button onclick="location.href='/dashboard'" class="btn">Download - Mac & Windows</button>-->
+
+                <section class="hero-screenshot">
+                    <img id="hero-preview-img" src="/assets/preview/1.png" alt="LocalKeys 앱 미리보기" />
+                </section>
+            </section>
+
+            <h2 class="subtitle">왜 LocalKeys를 사용해야할까요?</h2>
+            <section class="features">
+                <div class="feature">
+                    <h3>🖥️ 로컬 우선</h3>
+                    <p>다른 시크릿 관리자들은 클라우드 기반이고, 인터넷 연결이 반강제적입니다.<br />LocalKeys은 설치 후엔 인터넷이 없어도 괜찮습니다.</p>
+                </div>
+                <div class="feature">
+                    <h3>😌 쉬운 사용</h3>
+                    <p>복잡한 설정을 하지 않아도 됩니다.<br />기존 .env 파일을 LocalKeys로 옮기기만 하면 됩니다.</p>
+                </div>
+                <div class="feature">
+                    <h3>🔐 최강의 보안</h3>
+                    <p>모든 데이터는 로컬에 군사 등급 암호화로 저장됩니다.<br />비번만 강하다면 절대 뚫을수 없습니다.</p>
+                </div>
+                <div class="feature">
+                    <h3>🧑‍💻 개인 개발자 친화적</h3>
+                    <p>B2B 시장만 생각하는 다른 개발 도구들과 달리 LocalKeys(및 모든 PrivateStater 제품)은 개인 개발자도 생각합니다.<br />그래서 높은 성능임에도 낮은 가격입니다.</p>
+                </div>
+            </section>
+
+            <h2 class="subtitle">주요 기능들</h2>
+            <section class="image-boxes">
+                <div class="image-boxes-container">
+                    <div class="image-box">
+                        <img src="/assets/preview/2.png" alt="LocalKeys Interface" />
+                        <h3>사용자의 승인</h3>
+                        <p>다른 프로세스가 시크릿을 사용하려면 사용자의 승인이 필요합니다.<br />이것으로 악성 프로그램으로부터 시크릿을 보호할수 있습니다.</p>
+                    </div>
+                    <div class="image-box">
+                        <img src="/assets/preview/3.png" alt="Environment Variables Management" />
+                        <h3>GUI와 CLI</h3>
+                        <p>GUI와 CLI중 원하는걸로 사용하면 됩니다.<br />터미널만 있다면 어떤 IDE든 지원됩니다.</p>
+                    </div>
+                    <div class="image-box">
+                        <img src="/assets/preview/4.png" alt="Developer Integration" />
+                        <h3>개발 환경 통합</h3>
+                        <p>안전하게 "npm start"같은 명령어를 LocalKeys를 통해 실행할수 있습니다.<br />사용하기 위해 개발 환경을 수정하지 않아도 됩니다.</p>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- 이미지 모달 -->
+        <div id="image-modal" class="image-modal">
+            <span class="modal-close">&times;</span>
+            <img class="modal-content" id="modal-image" />
+        </div>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 LocalKeys by PrivateStater. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="/">홈</a>
+                    <a href="/pricing">가격</a>
+                    <a href="mailto:stater@privatestater.com">지원</a>
+                </div>
+            </div>
+        </footer>
+
+        <script>
+            const heroImg = document.querySelector(".hero-screenshot img");
+
+            let isFlat = false;
+
+            window.addEventListener("scroll", () => {
+                if (window.scrollY > 50) {
+                    heroImg.style.transform = "none";
+                    heroImg.style.boxShadow = "0 5px 15px rgba(0,0,0,0.2)";
+                    isFlat = true;
+                    heroImg.classList.add("interactive-tilt");
+                } else {
+                    heroImg.style.transform = "perspective(800px) rotateX(8deg)";
+                    heroImg.style.boxShadow = "0 1px 160px rgba(19,137,250,0.5)";
+                    isFlat = false;
+                    heroImg.classList.remove("interactive-tilt");
+                }
+            });
+
+            heroImg.addEventListener("mousemove", (e) => {
+                if (isFlat) {
+                    const bounds = heroImg.getBoundingClientRect();
+                    const x = e.clientX - bounds.left;
+                    const y = e.clientY - bounds.top;
+                    const centerX = bounds.width / 2;
+                    const centerY = bounds.height / 2;
+                    const rotateX = (y - centerY) / 40;
+                    const rotateY = (centerX - x) / 120;
+                    heroImg.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
+                }
+            });
+
+            heroImg.addEventListener("mouseleave", () => {
+                if (!isFlat) return;
+                heroImg.style.transform = "none";
+            });
+
+            // 이미지 모달 기능
+            const modal = document.getElementById("image-modal");
+            const modalImg = document.getElementById("modal-image");
+            const modalClose = document.querySelector(".modal-close");
+            const imageBoxImages = document.querySelectorAll(".image-box img");
+
+            // 이미지 박스의 모든 이미지에 클릭 이벤트 추가
+            imageBoxImages.forEach((img) => {
+                img.addEventListener("click", function () {
+                    modal.style.display = "block";
+                    modalImg.src = this.src;
+                    modalImg.alt = this.alt;
+                    document.body.style.overflow = "hidden"; // 스크롤 방지
+                });
+            });
+
+            // 닫기 버튼 클릭 시 모달 닫기
+            modalClose.addEventListener("click", function () {
+                modal.style.display = "none";
+                document.body.style.overflow = "auto"; // 스크롤 복원
+            });
+
+            // 모달 배경 클릭 시 모달 닫기
+            modal.addEventListener("click", function (e) {
+                if (e.target === modal) {
+                    modal.style.display = "none";
+                    document.body.style.overflow = "auto"; // 스크롤 복원
+                }
+            });
+
+            // ESC 키 누르면 모달 닫기
+            document.addEventListener("keydown", function (e) {
+                if (e.key === "Escape" && modal.style.display === "block") {
+                    modal.style.display = "none";
+                    document.body.style.overflow = "auto"; // 스크롤 복원
+                }
+            });
+        </script>
+    </body>
+</html>
