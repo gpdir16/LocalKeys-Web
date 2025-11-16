@@ -270,6 +270,7 @@ a {
     flex-shrink: 0;
     width: 200px;
     font-size: 15px;
+    margin-right: -10px;
 }
 
 .notibox button:hover {
@@ -279,6 +280,77 @@ a {
 .notibox h2 {
     font-size: 30px;
     margin: 20px 0;
+}
+
+/* 할인 혜택 박스 */
+.discount-benefits {
+    margin-top: 25px;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.discount-timeline {
+    display: flex;
+    position: relative;
+    margin-top: 10px;
+}
+
+.progress-line {
+    position: absolute;
+    z-index: 2;
+    height: 100%;
+    width: 36%;
+    background: linear-gradient(90deg, #101c2b 0%, #101c2b 40%, #15263a 50%, #101c2b 60%, #101c2b 100%);
+    background-size: 200% 100%;
+    animation: timelineFlow 2s linear infinite;
+}
+
+@keyframes timelineFlow {
+    0% {
+        background-position: 200% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+.timeline-item {
+    flex: 1;
+    text-align: end;
+    position: relative;
+    z-index: 3;
+}
+
+.timeline-content {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--color-border);
+    padding: 15px 12px 8px 12px;
+}
+
+.tier-title {
+    font-weight: bold;
+    font-size: 13px;
+    color: #ccc;
+    margin-bottom: 4px;
+}
+
+.discount-percent {
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 4px;
+    display: block;
+}
+.timeline-item.t10 .discount-percent {
+    color: #fbbf24;
+}
+
+.timeline-item.regular .discount-percent {
+    color: #999;
+}
+
+.timeline-item p {
+    margin: 0;
+    font-size: 12px;
+    color: #aaa;
 }
 
 /* 가격 */
