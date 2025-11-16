@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ko">
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -43,14 +43,25 @@
 
     <body>
         <!--<script src="https://id.privatestater.com/share/productsbar.js"></script>-->
+        <script src="/common.js"></script>
+
+        <!-- 언어 변경 알림창 -->
+        <div class="language-alert" id="languageAlert">
+            <div class="language-alert-content">
+                <div class="language-alert-text">This site is also available in English. Would you like to switch?</div>
+                <div class="language-alert-actions">
+                    <a href="/pricing/" class="btn-language-switch">View in English</a>
+                </div>
+            </div>
+        </div>
 
         <header class="site-header">
             <div class="header-content">
                 <div class="tabs-container">
-                    <a href="/" class="tab-link">
+                    <a href="/ko/" class="tab-link">
                         <div class="tab"><img src="/assets/logo/icon.png" class="tab-icon" alt="Logo" />LocalKeys</div>
                     </a>
-                    <a href="/pricing" class="tab-link">
+                    <a href="/ko/pricing" class="tab-link">
                         <div class="tab active">가격</div>
                     </a>
                     <a href="mailto:stater@privatestater.com" class="tab-link">
