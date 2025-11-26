@@ -298,7 +298,7 @@ a {
     position: absolute;
     z-index: 2;
     height: 100%;
-    width: 36%;
+    width: 43%;
     background: linear-gradient(90deg, #101c2b 0%, #101c2b 40%, #15263a 50%, #101c2b 60%, #101c2b 100%);
     background-size: 200% 100%;
     animation: timelineFlow 2s linear infinite;
