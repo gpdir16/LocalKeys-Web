@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/x-icon" href="/assets/logo/icon.png" />
+        <title>CLI 명령어 - LocalKeys 가이드</title>
+        <meta name="description" content="LocalKeys CLI 명령어 참조." />
+        <link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css" />
+        <link rel="stylesheet" href="/style.css" />
+    </head>
+
+    <body>
+        <script src="/common.js"></script>
+
+        <div class="language-alert" id="languageAlert">
+            <div class="language-alert-content">
+                <div class="language-alert-text">This website is also available in English. Switch to English?</div>
+                <div class="language-alert-actions">
+                    <a href="/guide/cli/" class="btn-language-switch">View in English</a>
+                </div>
+            </div>
+        </div>
+
+        <header class="site-header">
+            <div class="header-content">
+                <div class="tabs-container">
+                    <a href="/ko/" class="tab-link">
+                        <div class="tab"><img src="/assets/logo/icon.png" class="tab-icon" alt="Logo" />LocalKeys</div>
+                    </a>
+                    <a href="/ko/pricing" class="tab-link">
+                        <div class="tab">가격</div>
+                    </a>
+                    <a href="/ko/guide" class="tab-link">
+                        <div class="tab active">가이드</div>
+                    </a>
+                    <a href="mailto:stater@privatestater.com" class="tab-link">
+                        <div class="tab">지원</div>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="guide-layout">
+            <aside class="guide-sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">시작하기</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/ko/guide/">소개</a></li>
+                        <li><a href="/ko/guide/installation/">설치</a></li>
+                        <li><a href="/ko/guide/quick-start/">빠른 시작</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">기능</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/ko/guide/vault/">볼트 관리</a></li>
+                        <li><a href="/ko/guide/secrets/">시크릿</a></li>
+                        <li><a href="/ko/guide/access-control/">접근 제어</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">사용법</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/ko/guide/gui/">GUI 애플리케이션</a></li>
+                        <li><a href="/ko/guide/cli/" class="active">CLI 명령어</a></li>
+                        <li><a href="/ko/guide/integration/">IDE 통합</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">고급</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/ko/guide/security/">보안</a></li>
+                        <li><a href="/ko/guide/backup/">백업 및 복원</a></li>
+                        <li><a href="/ko/guide/faq/">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-lang-switch">
+                    <a href="/guide/cli/">EN</a>
+                    <a href="/ko/guide/cli/" class="active">한국어</a>
+                </div>
+            </aside>
+
+            <main class="guide-content">
+                <h1>CLI 명령어</h1>
+
+                <p>LocalKeys는 터미널을 떠나지 않고 시크릿을 관리할 수 있는 강력한 명령줄 인터페이스를 제공합니다.</p>
+
+                <h2>기본 명령어</h2>
+
+                <h3>localkeys run</h3>
+
+                <p>시크릿을 환경 변수로 주입하여 명령 실행.</p>
+
+                <pre><code>localkeys run [옵션] &lt;명령&gt;
+
+옵션:
+  --project, -p    프로젝트 이름 지정
+  --env, -e        추가 환경 변수
+
+예시:
+  localkeys run npm start
+  localkeys run -p myproject npm start
+  localkeys run -e NODE_ENV=production npm run build</code></pre>
+
+                <h3>localkeys list</h3>
+
+                <p>볼트의 모든 시크릿 나열.</p>
+
+                <pre><code>localkeys list [옵션]
+
+옵션:
+  --project, -p    프로젝트별 필터링
+  --format, -f     출력 형식 (table, json)
+
+예시:
+  localkeys list
+  localkeys list -p myproject
+  localkeys list -f json</code></pre>
+
+                <h3>localkeys get</h3>
+
+                <p>특정 시크릿 값 가져오기.</p>
+
+                <pre><code>localkeys get &lt;키&gt; [옵션]
+
+옵션:
+  --project, -p    프로젝트 지정
+
+예시:
+  localkeys get API_KEY
+  localkeys get -p myproject DATABASE_URL</code></pre>
+
+                <h3>localkeys set</h3>
+
+                <p>시크릿 설정 또는 업데이트.</p>
+
+                <pre><code>localkeys set &lt;키&gt; &lt;값&gt; [옵션]
+
+옵션:
+  --project, -p    프로젝트 지정
+
+예시:
+  localkeys set API_KEY sk-xxxxx
+  localkeys set -p myproject DATABASE_URL postgres://...</code></pre>
+
+                <h3>localkeys delete</h3>
+
+                <p>시크릿 삭제.</p>
+
+                <pre><code>localkeys delete &lt;키&gt; [옵션]
+
+옵션:
+  --project, -p    프로젝트 지정
+  --force, -f      확인 생략
+
+예시:
+  localkeys delete API_KEY
+  localkeys delete -p myproject OLD_KEY -f</code></pre>
+
+                <h2>프로젝트 관리</h2>
+
+                <h3>localkeys project list</h3>
+
+                <pre><code>localkeys project list</code></pre>
+
+                <h3>localkeys project create</h3>
+
+                <pre><code>localkeys project create &lt;이름&gt;</code></pre>
+
+                <h3>localkeys project delete</h3>
+
+                <pre><code>localkeys project delete &lt;이름&gt;</code></pre>
+
+                <h2>가져오기 & 내보내기</h2>
+
+                <h3>localkeys import</h3>
+
+                <p>파일에서 시크릿 가져오기.</p>
+
+                <pre><code>localkeys import &lt;파일&gt; [옵션]
+
+옵션:
+  --project, -p    대상 프로젝트
+  --format, -f     파일 형식 (env, json)
+  --overwrite      기존 시크릿 덮어쓰기
+
+예시:
+  localkeys import .env
+  localkeys import -p myproject secrets.json -f json</code></pre>
+
+                <h3>localkeys export</h3>
+
+                <p>시크릿을 파일로 내보내기.</p>
+
+                <pre><code>localkeys export &lt;파일&gt; [옵션]
+
+옵션:
+  --project, -p    소스 프로젝트
+  --format, -f     출력 형식 (env, json)
+
+예시:
+  localkeys export backup.env
+  localkeys export -p myproject -f json secrets.json</code></pre>
+
+                <div class="guide-warning">
+                    <div class="guide-warning-title">⚠️ 보안 경고</div>
+                    <p>내보낸 파일에는 암호화되지 않은 시크릿이 포함되어 있습니다. 사용 후 삭제하세요.</p>
+                </div>
+
+                <h2>기타 명령어</h2>
+
+                <h3>localkeys version</h3>
+
+                <pre><code>localkeys --version</code></pre>
+
+                <h3>localkeys help</h3>
+
+                <pre><code>localkeys help [명령어]</code></pre>
+
+                <nav class="guide-nav">
+                    <a href="/ko/guide/gui/">
+                        <div class="guide-nav-label">← 이전</div>
+                        <div class="guide-nav-title">GUI 애플리케이션</div>
+                    </a>
+                    <a href="/ko/guide/integration/">
+                        <div class="guide-nav-label">다음 →</div>
+                        <div class="guide-nav-title">IDE 통합</div>
+                    </a>
+                </nav>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 LocalKeys by PrivateStater. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="/ko/">홈</a>
+                    <a href="/ko/pricing">가격</a>
+                    <a href="/ko/guide">가이드</a>
+                    <a href="mailto:stater@privatestater.com">지원</a>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/x-icon" href="/assets/logo/icon.png" />
+        <title>GUI Application - LocalKeys Guide</title>
+        <meta name="description" content="Guide to using the LocalKeys desktop application." />
+        <link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css" />
+        <link rel="stylesheet" href="/style.css" />
+    </head>
+
+    <body>
+        <script src="/common.js"></script>
+
+        <div class="language-alert" id="languageAlert">
+            <div class="language-alert-content">
+                <div class="language-alert-text">이 웹사이트는 한국어도 지원합니다. 한국어 웹사이트로 이동할까요?</div>
+                <div class="language-alert-actions">
+                    <a href="/ko/guide/gui/" class="btn-language-switch">한국어로 보기</a>
+                </div>
+            </div>
+        </div>
+
+        <header class="site-header">
+            <div class="header-content">
+                <div class="tabs-container">
+                    <a href="/" class="tab-link">
+                        <div class="tab"><img src="/assets/logo/icon.png" class="tab-icon" alt="Logo" />LocalKeys</div>
+                    </a>
+                    <a href="/pricing" class="tab-link">
+                        <div class="tab">Pricing</div>
+                    </a>
+                    <a href="/guide" class="tab-link">
+                        <div class="tab active">Guide</div>
+                    </a>
+                    <a href="mailto:stater@privatestater.com" class="tab-link">
+                        <div class="tab">Support</div>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="guide-layout">
+            <aside class="guide-sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Getting Started</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/">Introduction</a></li>
+                        <li><a href="/guide/installation/">Installation</a></li>
+                        <li><a href="/guide/quick-start/">Quick Start</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Features</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/vault/">Vault Management</a></li>
+                        <li><a href="/guide/secrets/">Secrets</a></li>
+                        <li><a href="/guide/access-control/">Access Control</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Usage</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/gui/" class="active">GUI Application</a></li>
+                        <li><a href="/guide/cli/">CLI Commands</a></li>
+                        <li><a href="/guide/integration/">IDE Integration</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Advanced</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/security/">Security</a></li>
+                        <li><a href="/guide/backup/">Backup & Restore</a></li>
+                        <li><a href="/guide/faq/">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-lang-switch">
+                    <a href="/guide/gui/" class="active">EN</a>
+                    <a href="/ko/guide/gui/">한국어</a>
+                </div>
+            </aside>
+
+            <main class="guide-content">
+                <h1>GUI Application</h1>
+
+                <p>The LocalKeys desktop application provides a visual interface for managing your secrets.</p>
+
+                <h2>Main Window</h2>
+
+                <p>The main window consists of:</p>
+
+                <ul>
+                    <li><strong>Sidebar:</strong> Project list and navigation</li>
+                    <li><strong>Main panel:</strong> Secret list for selected project</li>
+                    <li><strong>Toolbar:</strong> Actions like add, import, export</li>
+                </ul>
+
+                <h2>Working with Projects</h2>
+
+                <h3>Create a Project</h3>
+                <ol>
+                    <li>Click the "+" icon in the sidebar</li>
+                    <li>Enter a project name</li>
+                    <li>Press Enter or click "Create"</li>
+                </ol>
+
+                <h3>Rename a Project</h3>
+                <ol>
+                    <li>Right-click on the project</li>
+                    <li>Select "Rename"</li>
+                    <li>Enter the new name</li>
+                </ol>
+
+                <h3>Delete a Project</h3>
+                <ol>
+                    <li>Right-click on the project</li>
+                    <li>Select "Delete"</li>
+                    <li>Confirm the deletion</li>
+                </ol>
+
+                <div class="guide-warning">
+                    <div class="guide-warning-title">⚠️ Warning</div>
+                    <p>Deleting a project removes all its secrets permanently.</p>
+                </div>
+
+                <h2>Working with Secrets</h2>
+
+                <h3>Add a Secret</h3>
+                <ol>
+                    <li>Select a project</li>
+                    <li>Click "Add Secret" or press <code>Ctrl/Cmd + N</code></li>
+                    <li>Enter the key and value</li>
+                    <li>Click "Save"</li>
+                </ol>
+
+                <h3>Edit a Secret</h3>
+                <ol>
+                    <li>Double-click on a secret</li>
+                    <li>Modify the value</li>
+                    <li>Click "Save" or press <code>Ctrl/Cmd + S</code></li>
+                </ol>
+
+                <h3>View Secret Value</h3>
+                <p>Click the eye icon to toggle visibility of the secret value.</p>
+
+                <h3>Copy Secret Value</h3>
+                <p>Click the copy icon when a secret is selected.</p>
+
+                <h2>Import & Export</h2>
+
+                <h3>Import from .env</h3>
+                <ol>
+                    <li>Select the target project</li>
+                    <li>Click "Import" in the toolbar</li>
+                    <li>Select your <code>.env</code> file</li>
+                    <li>Review and confirm</li>
+                </ol>
+
+                <h3>Export to .env</h3>
+                <ol>
+                    <li>Select the project to export</li>
+                    <li>Click "Export" in the toolbar</li>
+                    <li>Choose save location</li>
+                </ol>
+
+                <h2>System Tray</h2>
+
+                <p>LocalKeys runs in the system tray for quick access:</p>
+
+                <ul>
+                    <li>Click the tray icon to open the main window</li>
+                    <li>Right-click for quick actions menu</li>
+                    <li>Access requests appear as tray notifications</li>
+                </ul>
+
+                <nav class="guide-nav">
+                    <a href="/guide/access-control/">
+                        <div class="guide-nav-label">← Previous</div>
+                        <div class="guide-nav-title">Access Control</div>
+                    </a>
+                    <a href="/guide/cli/">
+                        <div class="guide-nav-label">Next →</div>
+                        <div class="guide-nav-title">CLI Commands</div>
+                    </a>
+                </nav>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 LocalKeys by PrivateStater. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="/">Home</a>
+                    <a href="/pricing">Pricing</a>
+                    <a href="/guide">Guide</a>
+                    <a href="mailto:stater@privatestater.com">Support</a>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

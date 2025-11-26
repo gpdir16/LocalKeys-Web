@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/x-icon" href="/assets/logo/icon.png" />
+        <title>Quick Start - LocalKeys Guide</title>
+        <meta name="description" content="Get started with LocalKeys in 5 minutes." />
+        <link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css" />
+        <link rel="stylesheet" href="/style.css" />
+    </head>
+
+    <body>
+        <script src="/common.js"></script>
+
+        <div class="language-alert" id="languageAlert">
+            <div class="language-alert-content">
+                <div class="language-alert-text">이 웹사이트는 한국어도 지원합니다. 한국어 웹사이트로 이동할까요?</div>
+                <div class="language-alert-actions">
+                    <a href="/ko/guide/quick-start/" class="btn-language-switch">한국어로 보기</a>
+                </div>
+            </div>
+        </div>
+
+        <header class="site-header">
+            <div class="header-content">
+                <div class="tabs-container">
+                    <a href="/" class="tab-link">
+                        <div class="tab"><img src="/assets/logo/icon.png" class="tab-icon" alt="Logo" />LocalKeys</div>
+                    </a>
+                    <a href="/pricing" class="tab-link">
+                        <div class="tab">Pricing</div>
+                    </a>
+                    <a href="/guide" class="tab-link">
+                        <div class="tab active">Guide</div>
+                    </a>
+                    <a href="mailto:stater@privatestater.com" class="tab-link">
+                        <div class="tab">Support</div>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="guide-layout">
+            <aside class="guide-sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Getting Started</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/">Introduction</a></li>
+                        <li><a href="/guide/installation/">Installation</a></li>
+                        <li><a href="/guide/quick-start/" class="active">Quick Start</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Features</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/vault/">Vault Management</a></li>
+                        <li><a href="/guide/secrets/">Secrets</a></li>
+                        <li><a href="/guide/access-control/">Access Control</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Usage</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/gui/">GUI Application</a></li>
+                        <li><a href="/guide/cli/">CLI Commands</a></li>
+                        <li><a href="/guide/integration/">IDE Integration</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Advanced</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/security/">Security</a></li>
+                        <li><a href="/guide/backup/">Backup & Restore</a></li>
+                        <li><a href="/guide/faq/">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-lang-switch">
+                    <a href="/guide/quick-start/" class="active">EN</a>
+                    <a href="/ko/guide/quick-start/">한국어</a>
+                </div>
+            </aside>
+
+            <main class="guide-content">
+                <h1>Quick Start</h1>
+
+                <p>This guide will help you set up LocalKeys and secure your first secrets in under 5 minutes.</p>
+
+                <h2>Step 1: Create Your Vault</h2>
+
+                <p>When you first launch LocalKeys, you'll be prompted to create a vault.</p>
+
+                <ol>
+                    <li>Open LocalKeys</li>
+                    <li>Click "Create New Vault"</li>
+                    <li>Choose a strong master password</li>
+                    <li>Confirm your password</li>
+                </ol>
+
+                <div class="guide-warning">
+                    <div class="guide-warning-title">⚠️ Important</div>
+                    <p>Your master password cannot be recovered. Store it somewhere safe!</p>
+                </div>
+
+                <h2>Step 2: Add Your First Secret</h2>
+
+                <h3>Option A: Import from .env file</h3>
+
+                <ol>
+                    <li>Click "Import" in the toolbar</li>
+                    <li>Select your existing <code>.env</code> file</li>
+                    <li>Review the detected secrets</li>
+                    <li>Click "Import All"</li>
+                </ol>
+
+                <h3>Option B: Add manually</h3>
+
+                <ol>
+                    <li>Click "Add Secret"</li>
+                    <li>Enter the key name (e.g., <code>API_KEY</code>)</li>
+                    <li>Enter the secret value</li>
+                    <li>Click "Save"</li>
+                </ol>
+
+                <h2>Step 3: Use Secrets in Your Project</h2>
+
+                <p>Navigate to your project directory and run your application through LocalKeys:</p>
+
+                <pre><code># Run with secrets injected
+localkeys run --project=myapp -- npm start
+
+# Or for other commands
+localkeys run --project=myapp -- node server.js</code></pre>
+
+                <p>LocalKeys will inject your secrets as environment variables automatically.</p>
+
+                <h2>Step 4: Approve Access</h2>
+
+                <p>When a process requests secrets for the first time, you'll see an approval dialog:</p>
+
+                <ul>
+                    <li><strong>Allow Once:</strong> Grant access for this session only</li>
+                    <li><strong>Always Allow:</strong> Remember this choice for this application</li>
+                    <li><strong>Deny:</strong> Block access to secrets</li>
+                </ul>
+
+                <h2>Example Workflow</h2>
+
+                <pre><code># 1. Add secrets to a project
+localkeys set myapp API_KEY "sk-1234567890"
+localkeys set myapp DATABASE_URL "postgres://localhost/mydb"
+
+# 2. Check your projects
+localkeys list
+
+# 3. Run your app with secrets
+localkeys run --project=myapp -- npm start
+
+# 4. Your app now has access to secrets!
+# process.env.API_KEY is available</code></pre>
+
+                <h2>What's Next?</h2>
+
+                <p>Now that you have the basics down, explore more features:</p>
+
+                <ul>
+                    <li><a href="/guide/vault/">Vault Management</a> - Organize secrets by project</li>
+                    <li><a href="/guide/cli/">CLI Commands</a> - Full CLI reference</li>
+                    <li><a href="/guide/access-control/">Access Control</a> - Fine-tune permissions</li>
+                </ul>
+
+                <nav class="guide-nav">
+                    <a href="/guide/installation/">
+                        <div class="guide-nav-label">← Previous</div>
+                        <div class="guide-nav-title">Installation</div>
+                    </a>
+                    <a href="/guide/vault/">
+                        <div class="guide-nav-label">Next →</div>
+                        <div class="guide-nav-title">Vault Management</div>
+                    </a>
+                </nav>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 LocalKeys by PrivateStater. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="/">Home</a>
+                    <a href="/pricing">Pricing</a>
+                    <a href="/guide">Guide</a>
+                    <a href="mailto:stater@privatestater.com">Support</a>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

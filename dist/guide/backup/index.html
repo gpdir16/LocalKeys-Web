@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/x-icon" href="/assets/logo/icon.png" />
+        <title>Backup & Restore - LocalKeys Guide</title>
+        <meta name="description" content="How to backup and restore your LocalKeys vault." />
+        <link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css" />
+        <link rel="stylesheet" href="/style.css" />
+    </head>
+
+    <body>
+        <script src="/common.js"></script>
+
+        <div class="language-alert" id="languageAlert">
+            <div class="language-alert-content">
+                <div class="language-alert-text">이 웹사이트는 한국어도 지원합니다. 한국어 웹사이트로 이동할까요?</div>
+                <div class="language-alert-actions">
+                    <a href="/ko/guide/backup/" class="btn-language-switch">한국어로 보기</a>
+                </div>
+            </div>
+        </div>
+
+        <header class="site-header">
+            <div class="header-content">
+                <div class="tabs-container">
+                    <a href="/" class="tab-link">
+                        <div class="tab"><img src="/assets/logo/icon.png" class="tab-icon" alt="Logo" />LocalKeys</div>
+                    </a>
+                    <a href="/pricing" class="tab-link">
+                        <div class="tab">Pricing</div>
+                    </a>
+                    <a href="/guide" class="tab-link">
+                        <div class="tab active">Guide</div>
+                    </a>
+                    <a href="mailto:stater@privatestater.com" class="tab-link">
+                        <div class="tab">Support</div>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="guide-layout">
+            <aside class="guide-sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Getting Started</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/">Introduction</a></li>
+                        <li><a href="/guide/installation/">Installation</a></li>
+                        <li><a href="/guide/quick-start/">Quick Start</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Features</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/vault/">Vault Management</a></li>
+                        <li><a href="/guide/secrets/">Secrets</a></li>
+                        <li><a href="/guide/access-control/">Access Control</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Usage</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/gui/">GUI Application</a></li>
+                        <li><a href="/guide/cli/">CLI Commands</a></li>
+                        <li><a href="/guide/integration/">IDE Integration</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Advanced</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/security/">Security</a></li>
+                        <li><a href="/guide/backup/" class="active">Backup & Restore</a></li>
+                        <li><a href="/guide/faq/">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-lang-switch">
+                    <a href="/guide/backup/" class="active">EN</a>
+                    <a href="/ko/guide/backup/">한국어</a>
+                </div>
+            </aside>
+
+            <main class="guide-content">
+                <h1>Backup & Restore</h1>
+
+                <p>Regular backups protect you from data loss. This guide covers backup strategies for your LocalKeys vault.</p>
+
+                <h2>Vault Location</h2>
+
+                <p>Your vault is stored at:</p>
+
+                <ul>
+                    <li><strong>macOS:</strong> <code>~/.localkeys</code></li>
+                    <li><strong>Windows:</strong> <code>%USERPROFILE%\.localkeys</code></li>
+                </ul>
+
+                <h2>Manual Backup</h2>
+
+                <h3>Via GUI</h3>
+                <ol>
+                    <li>Open LocalKeys Settings</li>
+                    <li>Go to Backup & Restore</li>
+                    <li>Click "Create Backup"</li>
+                    <li>Choose a save location</li>
+                </ol>
+
+                <h3>Via File System</h3>
+                <p>Simply copy the vault directory to a safe location:</p>
+
+                <pre><code># macOS
+cp -r ~/.localkeys ~/backups/localkeys-$(date +%Y%m%d)
+
+# Windows (PowerShell)
+Copy-Item -Recurse "$env:USERPROFILE\.localkeys" "D:\backups\localkeys-$(Get-Date -Format yyyyMMdd)"</code></pre>
+
+                <div class="guide-warning">
+                    <div class="guide-warning-title">⚠️ Important</div>
+                    <p>Always close LocalKeys before copying the vault to ensure data integrity.</p>
+                </div>
+
+                <h2>Restore from Backup</h2>
+
+                <h3>Via GUI</h3>
+                <ol>
+                    <li>Open LocalKeys Settings</li>
+                    <li>Go to Backup & Restore</li>
+                    <li>Click "Restore from Backup"</li>
+                    <li>Select your backup file</li>
+                    <li>Enter your master password</li>
+                </ol>
+
+                <h3>Via File System</h3>
+                <ol>
+                    <li>Close LocalKeys</li>
+                    <li>Replace the current vault file with your backup</li>
+                    <li>Open LocalKeys and unlock with your master password</li>
+                </ol>
+
+                <h2>Backup Best Practices</h2>
+
+                <ul>
+                    <li>Back up regularly (at least weekly)</li>
+                    <li>Store backups in multiple locations</li>
+                    <li>Encrypt backups if storing in cloud storage</li>
+                    <li>Test restoring from backup periodically</li>
+                    <li>Keep your master password safe (backups are useless without it)</li>
+                </ul>
+
+                <h2>Secure Backup Storage</h2>
+
+                <h3>Recommended Locations</h3>
+                <table>
+                    <tr>
+                        <th>Location</th>
+                        <th>Pros</th>
+                        <th>Cons</th>
+                    </tr>
+                    <tr>
+                        <td>External Drive</td>
+                        <td>Offline, fast</td>
+                        <td>Can be lost/damaged</td>
+                    </tr>
+                    <tr>
+                        <td>Encrypted Cloud</td>
+                        <td>Accessible anywhere</td>
+                        <td>Relies on service</td>
+                    </tr>
+                    <tr>
+                        <td>USB Drive (in safe)</td>
+                        <td>Very secure</td>
+                        <td>Less convenient</td>
+                    </tr>
+                </table>
+
+                <div class="guide-note">
+                    <div class="guide-note-title">💡 Remember</div>
+                    <p>Your vault backup is encrypted with your master password. Without the password, the backup is useless—but also secure.</p>
+                </div>
+
+                <h2>Automated Backups</h2>
+
+                <p>Set up automatic backups using system tools:</p>
+
+                <h3>macOS (with launchd)</h3>
+                <pre><code># Create a backup script
+#!/bin/bash
+cp ~/Library/Application\ Support/LocalKeys/vault.db \
+   ~/Dropbox/Backups/localkeys-vault.db</code></pre>
+
+                <h3>Windows (with Task Scheduler)</h3>
+                <ol>
+                    <li>Open Task Scheduler</li>
+                    <li>Create a new task</li>
+                    <li>Set trigger (daily/weekly)</li>
+                    <li>Action: Run backup script</li>
+                </ol>
+
+                <h2>Migration</h2>
+
+                <p>To move LocalKeys to a new computer:</p>
+
+                <ol>
+                    <li>Create a backup on your old computer</li>
+                    <li>Install LocalKeys on the new computer</li>
+                    <li>Copy the backup to the new computer</li>
+                    <li>Restore from the backup</li>
+                </ol>
+
+                <nav class="guide-nav">
+                    <a href="/guide/security/">
+                        <div class="guide-nav-label">← Previous</div>
+                        <div class="guide-nav-title">Security</div>
+                    </a>
+                    <a href="/guide/faq/">
+                        <div class="guide-nav-label">Next →</div>
+                        <div class="guide-nav-title">FAQ</div>
+                    </a>
+                </nav>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 LocalKeys by PrivateStater. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="/">Home</a>
+                    <a href="/pricing">Pricing</a>
+                    <a href="/guide">Guide</a>
+                    <a href="mailto:stater@privatestater.com">Support</a>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/x-icon" href="/assets/logo/icon.png" />
+        <title>보안 - LocalKeys 가이드</title>
+        <meta name="description" content="LocalKeys 보안 아키텍처 및 모범 사례." />
+        <link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css" />
+        <link rel="stylesheet" href="/style.css" />
+    </head>
+
+    <body>
+        <script src="/common.js"></script>
+
+        <div class="language-alert" id="languageAlert">
+            <div class="language-alert-content">
+                <div class="language-alert-text">This website is also available in English. Switch to English?</div>
+                <div class="language-alert-actions">
+                    <a href="/guide/security/" class="btn-language-switch">View in English</a>
+                </div>
+            </div>
+        </div>
+
+        <header class="site-header">
+            <div class="header-content">
+                <div class="tabs-container">
+                    <a href="/ko/" class="tab-link">
+                        <div class="tab"><img src="/assets/logo/icon.png" class="tab-icon" alt="Logo" />LocalKeys</div>
+                    </a>
+                    <a href="/ko/pricing" class="tab-link">
+                        <div class="tab">가격</div>
+                    </a>
+                    <a href="/ko/guide" class="tab-link">
+                        <div class="tab active">가이드</div>
+                    </a>
+                    <a href="mailto:stater@privatestater.com" class="tab-link">
+                        <div class="tab">지원</div>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="guide-layout">
+            <aside class="guide-sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">시작하기</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/ko/guide/">소개</a></li>
+                        <li><a href="/ko/guide/installation/">설치</a></li>
+                        <li><a href="/ko/guide/quick-start/">빠른 시작</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">기능</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/ko/guide/vault/">볼트 관리</a></li>
+                        <li><a href="/ko/guide/secrets/">시크릿</a></li>
+                        <li><a href="/ko/guide/access-control/">접근 제어</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">사용법</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/ko/guide/gui/">GUI 애플리케이션</a></li>
+                        <li><a href="/ko/guide/cli/">CLI 명령어</a></li>
+                        <li><a href="/ko/guide/integration/">IDE 통합</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">고급</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/ko/guide/security/" class="active">보안</a></li>
+                        <li><a href="/ko/guide/backup/">백업 및 복원</a></li>
+                        <li><a href="/ko/guide/faq/">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-lang-switch">
+                    <a href="/guide/security/">EN</a>
+                    <a href="/ko/guide/security/" class="active">한국어</a>
+                </div>
+            </aside>
+
+            <main class="guide-content">
+                <h1>보안</h1>
+
+                <p>LocalKeys는 보안을 최우선으로 설계되었습니다. 이 페이지에서는 시크릿이 어떻게 보호되는지 설명합니다.</p>
+
+                <h2>암호화</h2>
+
+                <h3>저장 시 암호화</h3>
+                <p>시크릿은 다음을 사용하여 암호화됩니다:</p>
+                <ul>
+                    <li><strong>알고리즘:</strong> AES-256-GCM</li>
+                    <li><strong>키 파생:</strong> Argon2id</li>
+                    <li><strong>솔트:</strong> 볼트별 고유</li>
+                </ul>
+
+                <h3>메모리 내</h3>
+                <ul>
+                    <li>시크릿은 필요할 때만 복호화됨</li>
+                    <li>복호화된 값은 사용 후 메모리에서 삭제됨</li>
+                    <li>비활성 시 볼트가 자동으로 잠김</li>
+                </ul>
+
+                <h2>키 파생</h2>
+
+                <p>마스터 비밀번호는 절대 저장되지 않습니다. 대신 암호화 키를 파생하는 데 사용됩니다:</p>
+
+                <pre><code>마스터 비밀번호
+      ↓
+   Argon2id (메모리 집약적 함수)
+      ↓
+  암호화 키 (256비트)</code></pre>
+
+                <p>Argon2id 매개변수:</p>
+                <ul>
+                    <li>메모리: 64MB</li>
+                    <li>반복: 3회</li>
+                    <li>병렬성: 4</li>
+                </ul>
+
+                <div class="guide-note">
+                    <div class="guide-note-title">💡 왜 Argon2id인가?</div>
+                    <p>Argon2id는 GPU 및 사이드 채널 공격에 모두 강력하여 무차별 대입 시도를 극도로 어렵게 만듭니다.</p>
+                </div>
+
+                <h2>접근 제어 보안</h2>
+
+                <h3>애플리케이션 검증</h3>
+                <ul>
+                    <li><strong>macOS:</strong> 코드 서명 검증</li>
+                    <li><strong>Windows:</strong> 실행 파일 경로 및 해시 검증</li>
+                </ul>
+
+                <h3>프로세스 격리</h3>
+                <ul>
+                    <li>각 접근 요청은 독립적으로 검증됨</li>
+                    <li>시크릿은 환경 변수를 통해 주입됨</li>
+                    <li>프로세스 간 통신은 보안됨</li>
+                </ul>
+
+                <h2>볼트 파일</h2>
+
+                <table>
+                    <tr>
+                        <th>구성 요소</th>
+                        <th>암호화됨</th>
+                    </tr>
+                    <tr>
+                        <td>시크릿 키</td>
+                        <td>예</td>
+                    </tr>
+                    <tr>
+                        <td>시크릿 값</td>
+                        <td>예</td>
+                    </tr>
+                    <tr>
+                        <td>프로젝트 이름</td>
+                        <td>예</td>
+                    </tr>
+                    <tr>
+                        <td>메타데이터 (타임스탬프)</td>
+                        <td>예</td>
+                    </tr>
+                    <tr>
+                        <td>솔트</td>
+                        <td>아니오 (복호화에 필요)</td>
+                    </tr>
+                </table>
+
+                <h2>모범 사례</h2>
+
+                <h3>마스터 비밀번호</h3>
+                <ul>
+                    <li>최소 12자 이상 사용</li>
+                    <li>대문자, 소문자, 숫자, 기호 포함</li>
+                    <li>패스프레이즈 사용 고려 (예: "correct-horse-battery-staple")</li>
+                    <li>마스터 비밀번호를 절대 공유하지 마세요</li>
+                </ul>
+
+                <h3>일반 보안</h3>
+                <ul>
+                    <li>LocalKeys를 최신 상태로 유지</li>
+                    <li>신뢰할 수 있는 애플리케이션을 정기적으로 검토</li>
+                    <li>볼트를 안전하게 백업</li>
+                    <li>민감한 프로젝트에는 별도의 볼트 사용</li>
+                </ul>
+
+                <div class="guide-warning">
+                    <div class="guide-warning-title">⚠️ 보안 알림</div>
+                    <p>볼트가 손상된 것으로 의심되면 즉시 모든 시크릿을 변경하고 새 마스터 비밀번호로 새 볼트를 만드세요.</p>
+                </div>
+
+                <h2>위협 모델</h2>
+
+                <p>LocalKeys가 보호하는 것:</p>
+                <ul>
+                    <li>✅ 악성 프로그램이 시크릿을 읽는 것</li>
+                    <li>✅ git에 실수로 시크릿이 노출되는 것</li>
+                    <li>✅ 오프라인 무차별 대입 공격</li>
+                    <li>✅ 메모리 덤프 공격 (사용 후 시크릿 삭제)</li>
+                </ul>
+
+                <p>LocalKeys가 보호하지 못하는 것:</p>
+                <ul>
+                    <li>❌ 마스터 비밀번호를 캡처하는 키로거</li>
+                    <li>❌ 전체 시스템 손상 (root/admin 접근)</li>
+                    <li>❌ 잠금 해제된 볼트로의 물리적 접근</li>
+                </ul>
+
+                <nav class="guide-nav">
+                    <a href="/ko/guide/integration/">
+                        <div class="guide-nav-label">← 이전</div>
+                        <div class="guide-nav-title">IDE 통합</div>
+                    </a>
+                    <a href="/ko/guide/backup/">
+                        <div class="guide-nav-label">다음 →</div>
+                        <div class="guide-nav-title">백업 및 복원</div>
+                    </a>
+                </nav>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 LocalKeys by PrivateStater. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="/ko/">홈</a>
+                    <a href="/ko/pricing">가격</a>
+                    <a href="/ko/guide">가이드</a>
+                    <a href="mailto:stater@privatestater.com">지원</a>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

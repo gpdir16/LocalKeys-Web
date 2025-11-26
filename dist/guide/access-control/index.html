@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/x-icon" href="/assets/logo/icon.png" />
+        <title>Access Control - LocalKeys Guide</title>
+        <meta name="description" content="Learn how LocalKeys manages application access to secrets." />
+        <link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css" />
+        <link rel="stylesheet" href="/style.css" />
+    </head>
+
+    <body>
+        <script src="/common.js"></script>
+
+        <div class="language-alert" id="languageAlert">
+            <div class="language-alert-content">
+                <div class="language-alert-text">이 웹사이트는 한국어도 지원합니다. 한국어 웹사이트로 이동할까요?</div>
+                <div class="language-alert-actions">
+                    <a href="/ko/guide/access-control/" class="btn-language-switch">한국어로 보기</a>
+                </div>
+            </div>
+        </div>
+
+        <header class="site-header">
+            <div class="header-content">
+                <div class="tabs-container">
+                    <a href="/" class="tab-link">
+                        <div class="tab"><img src="/assets/logo/icon.png" class="tab-icon" alt="Logo" />LocalKeys</div>
+                    </a>
+                    <a href="/pricing" class="tab-link">
+                        <div class="tab">Pricing</div>
+                    </a>
+                    <a href="/guide" class="tab-link">
+                        <div class="tab active">Guide</div>
+                    </a>
+                    <a href="mailto:stater@privatestater.com" class="tab-link">
+                        <div class="tab">Support</div>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="guide-layout">
+            <aside class="guide-sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Getting Started</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/">Introduction</a></li>
+                        <li><a href="/guide/installation/">Installation</a></li>
+                        <li><a href="/guide/quick-start/">Quick Start</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Features</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/vault/">Vault Management</a></li>
+                        <li><a href="/guide/secrets/">Secrets</a></li>
+                        <li><a href="/guide/access-control/" class="active">Access Control</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Usage</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/gui/">GUI Application</a></li>
+                        <li><a href="/guide/cli/">CLI Commands</a></li>
+                        <li><a href="/guide/integration/">IDE Integration</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Advanced</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/security/">Security</a></li>
+                        <li><a href="/guide/backup/">Backup & Restore</a></li>
+                        <li><a href="/guide/faq/">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-lang-switch">
+                    <a href="/guide/access-control/" class="active">EN</a>
+                    <a href="/ko/guide/access-control/">한국어</a>
+                </div>
+            </aside>
+
+            <main class="guide-content">
+                <h1>Access Control</h1>
+
+                <p>LocalKeys requires your explicit approval before any program can access secrets. This prevents malicious software from stealing your credentials.</p>
+
+                <h2>How It Works</h2>
+
+                <ol>
+                    <li>A program requests secrets through LocalKeys</li>
+                    <li>LocalKeys shows you an approval dialog</li>
+                    <li>You choose to allow or deny access</li>
+                    <li>Your choice is remembered (if you select "Always Allow")</li>
+                </ol>
+
+                <h2>Access Levels</h2>
+
+                <table>
+                    <tr>
+                        <th>Level</th>
+                        <th>Description</th>
+                        <th>Recommended For</th>
+                    </tr>
+                    <tr>
+                        <td><strong>Allow Once</strong></td>
+                        <td>Grant access for this session only</td>
+                        <td>Testing, one-time scripts</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Always Allow</strong></td>
+                        <td>Remember this application as trusted</td>
+                        <td>Your development tools, trusted apps</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Deny</strong></td>
+                        <td>Block access to secrets</td>
+                        <td>Unknown or suspicious programs</td>
+                    </tr>
+                </table>
+
+                <h2>Managing Trusted Applications</h2>
+
+                <p>View and manage which applications are trusted:</p>
+
+                <ol>
+                    <li>Open LocalKeys Settings</li>
+                    <li>Go to "Access Control" or "Trusted Apps"</li>
+                    <li>Review the list of applications</li>
+                    <li>Remove any you no longer trust</li>
+                </ol>
+
+                <h2>Application Identification</h2>
+
+                <p>LocalKeys identifies applications by process name and path to ensure access requests come from legitimate programs.</p>
+
+                <h2>Project-Specific Permissions</h2>
+
+                <p>You can grant access to specific projects only:</p>
+
+                <pre><code># Only allow access to "myproject" secrets
+localkeys run -p myproject npm start</code></pre>
+
+                <p>The application will only receive secrets from the specified project.</p>
+
+                <h2>Audit Log</h2>
+
+                <p>LocalKeys keeps a log of all access requests:</p>
+
+                <ul>
+                    <li>View in Settings → Access Log</li>
+                    <li>See which apps requested secrets</li>
+                    <li>Review when access was granted or denied</li>
+                </ul>
+
+                <h2>Best Practices</h2>
+
+                <ul>
+                    <li>Only grant "Always Allow" to applications you trust</li>
+                    <li>Regularly review your trusted applications list</li>
+                    <li>Be suspicious of unfamiliar access requests</li>
+                    <li>Use project-specific permissions when possible</li>
+                </ul>
+
+                <div class="guide-warning">
+                    <div class="guide-warning-title">⚠️ Security Tip</div>
+                    <p>If you see an unexpected access request, deny it and investigate the source.</p>
+                </div>
+
+                <nav class="guide-nav">
+                    <a href="/guide/secrets/">
+                        <div class="guide-nav-label">← Previous</div>
+                        <div class="guide-nav-title">Secrets</div>
+                    </a>
+                    <a href="/guide/gui/">
+                        <div class="guide-nav-label">Next →</div>
+                        <div class="guide-nav-title">GUI Application</div>
+                    </a>
+                </nav>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 LocalKeys by PrivateStater. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="/">Home</a>
+                    <a href="/pricing">Pricing</a>
+                    <a href="/guide">Guide</a>
+                    <a href="mailto:stater@privatestater.com">Support</a>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

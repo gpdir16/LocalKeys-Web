@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/x-icon" href="/assets/logo/icon.png" />
+        <title>IDE 통합 - LocalKeys 가이드</title>
+        <meta name="description" content="즐겨 사용하는 IDE와 LocalKeys를 통합하세요." />
+        <link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css" />
+        <link rel="stylesheet" href="/style.css" />
+    </head>
+
+    <body>
+        <script src="/common.js"></script>
+
+        <div class="language-alert" id="languageAlert">
+            <div class="language-alert-content">
+                <div class="language-alert-text">This website is also available in English. Switch to English?</div>
+                <div class="language-alert-actions">
+                    <a href="/guide/integration/" class="btn-language-switch">View in English</a>
+                </div>
+            </div>
+        </div>
+
+        <header class="site-header">
+            <div class="header-content">
+                <div class="tabs-container">
+                    <a href="/ko/" class="tab-link">
+                        <div class="tab"><img src="/assets/logo/icon.png" class="tab-icon" alt="Logo" />LocalKeys</div>
+                    </a>
+                    <a href="/ko/pricing" class="tab-link">
+                        <div class="tab">가격</div>
+                    </a>
+                    <a href="/ko/guide" class="tab-link">
+                        <div class="tab active">가이드</div>
+                    </a>
+                    <a href="mailto:stater@privatestater.com" class="tab-link">
+                        <div class="tab">지원</div>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="guide-layout">
+            <aside class="guide-sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">시작하기</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/ko/guide/">소개</a></li>
+                        <li><a href="/ko/guide/installation/">설치</a></li>
+                        <li><a href="/ko/guide/quick-start/">빠른 시작</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">기능</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/ko/guide/vault/">볼트 관리</a></li>
+                        <li><a href="/ko/guide/secrets/">시크릿</a></li>
+                        <li><a href="/ko/guide/access-control/">접근 제어</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">사용법</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/ko/guide/gui/">GUI 애플리케이션</a></li>
+                        <li><a href="/ko/guide/cli/">CLI 명령어</a></li>
+                        <li><a href="/ko/guide/integration/" class="active">IDE 통합</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">고급</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/ko/guide/security/">보안</a></li>
+                        <li><a href="/ko/guide/backup/">백업 및 복원</a></li>
+                        <li><a href="/ko/guide/faq/">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-lang-switch">
+                    <a href="/guide/integration/">EN</a>
+                    <a href="/ko/guide/integration/" class="active">한국어</a>
+                </div>
+            </aside>
+
+            <main class="guide-content">
+                <h1>IDE 통합</h1>
+
+                <p>LocalKeys는 CLI를 통해 모든 IDE 또는 개발 환경에서 작동합니다.</p>
+
+                <h2>VS Code</h2>
+
+                <h3>Tasks 사용</h3>
+                <p>LocalKeys를 통해 명령을 실행하도록 VS Code tasks를 설정하세요:</p>
+
+                <pre><code>// .vscode/tasks.json
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "개발 서버 시작",
+      "type": "shell",
+      "command": "localkeys run npm run dev",
+      "problemMatcher": []
+    }
+  ]
+}</code></pre>
+
+                <h3>Launch 설정 사용</h3>
+                <p>디버깅용:</p>
+
+                <pre><code>// .vscode/launch.json
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "node",
+      "request": "launch",
+      "name": "LocalKeys로 디버그",
+      "runtimeExecutable": "localkeys",
+      "runtimeArgs": ["run", "node"],
+      "args": ["${file}"]
+    }
+  ]
+}</code></pre>
+
+                <h2>JetBrains IDE</h2>
+
+                <p>IntelliJ IDEA, WebStorm, PyCharm 등:</p>
+
+                <h3>Run 설정</h3>
+                <ol>
+                    <li>Run → Edit Configurations로 이동</li>
+                    <li>새 Shell Script 설정 추가</li>
+                    <li>스크립트를 <code>localkeys run your-command</code>로 설정</li>
+                </ol>
+
+                <h3>External Tools</h3>
+                <ol>
+                    <li>Settings → Tools → External Tools로 이동</li>
+                    <li>새 도구 추가</li>
+                    <li>Program: <code>localkeys</code></li>
+                    <li>Arguments: <code>run $YOUR_COMMAND$</code></li>
+                </ol>
+
+                <h2>터미널</h2>
+
+                <p>IDE의 통합 터미널에서 직접 LocalKeys 사용:</p>
+
+                <pre><code># 개발 서버 실행
+localkeys run npm start
+
+# 테스트 실행
+localkeys run npm test
+
+# 프로젝트 빌드
+localkeys run npm run build</code></pre>
+
+                <h2>Package.json 스크립트</h2>
+
+                <p>npm 스크립트를 LocalKeys로 감싸기:</p>
+
+                <pre><code>// package.json
+{
+  "scripts": {
+    "dev": "localkeys run vite",
+    "start": "localkeys run node server.js",
+    "test": "localkeys run jest"
+  }
+}</code></pre>
+
+                <div class="guide-note">
+                    <div class="guide-note-title">💡 팁</div>
+                    <p>이 방식은 모든 IDE에서 npm 스크립트를 사용하므로 잘 작동합니다.</p>
+                </div>
+
+                <h2>Docker</h2>
+
+                <p>Docker 개발의 경우, 호스트에서 LocalKeys 사용:</p>
+
+                <pre><code># Docker용 시크릿 내보내기
+localkeys export .env.docker
+docker-compose --env-file .env.docker up</code></pre>
+
+                <div class="guide-warning">
+                    <div class="guide-warning-title">⚠️ 보안</div>
+                    <p>내보낸 .env 파일은 사용 후 삭제하세요. 프로덕션에서는 Docker secrets 사용을 고려하세요.</p>
+                </div>
+
+                <h2>Make & 빌드 도구</h2>
+
+                <h3>Makefile</h3>
+                <pre><code># Makefile
+.PHONY: dev test build
+
+dev:
+	localkeys run npm run dev
+
+test:
+	localkeys run npm test
+
+build:
+	localkeys run npm run build</code></pre>
+
+                <h3>쉘 스크립트</h3>
+                <pre><code>#!/bin/bash
+# start-dev.sh
+localkeys run npm run dev</code></pre>
+
+                <nav class="guide-nav">
+                    <a href="/ko/guide/cli/">
+                        <div class="guide-nav-label">← 이전</div>
+                        <div class="guide-nav-title">CLI 명령어</div>
+                    </a>
+                    <a href="/ko/guide/security/">
+                        <div class="guide-nav-label">다음 →</div>
+                        <div class="guide-nav-title">보안</div>
+                    </a>
+                </nav>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 LocalKeys by PrivateStater. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="/ko/">홈</a>
+                    <a href="/ko/pricing">가격</a>
+                    <a href="/ko/guide">가이드</a>
+                    <a href="mailto:stater@privatestater.com">지원</a>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

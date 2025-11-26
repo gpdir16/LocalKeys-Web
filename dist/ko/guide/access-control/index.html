@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ko">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/x-icon" href="/assets/logo/icon.png" />
+        <title>접근 제어 - LocalKeys 가이드</title>
+        <meta name="description" content="LocalKeys가 애플리케이션의 시크릿 접근을 관리하는 방법." />
+        <link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css" />
+        <link rel="stylesheet" href="/style.css" />
+    </head>
+
+    <body>
+        <script src="/common.js"></script>
+
+        <div class="language-alert" id="languageAlert">
+            <div class="language-alert-content">
+                <div class="language-alert-text">This website is also available in English. Switch to English?</div>
+                <div class="language-alert-actions">
+                    <a href="/guide/access-control/" class="btn-language-switch">View in English</a>
+                </div>
+            </div>
+        </div>
+
+        <header class="site-header">
+            <div class="header-content">
+                <div class="tabs-container">
+                    <a href="/ko/" class="tab-link">
+                        <div class="tab"><img src="/assets/logo/icon.png" class="tab-icon" alt="Logo" />LocalKeys</div>
+                    </a>
+                    <a href="/ko/pricing" class="tab-link">
+                        <div class="tab">가격</div>
+                    </a>
+                    <a href="/ko/guide" class="tab-link">
+                        <div class="tab active">가이드</div>
+                    </a>
+                    <a href="mailto:stater@privatestater.com" class="tab-link">
+                        <div class="tab">지원</div>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="guide-layout">
+            <aside class="guide-sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">시작하기</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/ko/guide/">소개</a></li>
+                        <li><a href="/ko/guide/installation/">설치</a></li>
+                        <li><a href="/ko/guide/quick-start/">빠른 시작</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">기능</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/ko/guide/vault/">볼트 관리</a></li>
+                        <li><a href="/ko/guide/secrets/">시크릿</a></li>
+                        <li><a href="/ko/guide/access-control/" class="active">접근 제어</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">사용법</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/ko/guide/gui/">GUI 애플리케이션</a></li>
+                        <li><a href="/ko/guide/cli/">CLI 명령어</a></li>
+                        <li><a href="/ko/guide/integration/">IDE 통합</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">고급</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/ko/guide/security/">보안</a></li>
+                        <li><a href="/ko/guide/backup/">백업 및 복원</a></li>
+                        <li><a href="/ko/guide/faq/">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-lang-switch">
+                    <a href="/guide/access-control/">EN</a>
+                    <a href="/ko/guide/access-control/" class="active">한국어</a>
+                </div>
+            </aside>
+
+            <main class="guide-content">
+                <h1>접근 제어</h1>
+
+                <p>LocalKeys는 프로그램이 시크릿에 접근하기 전에 명시적인 승인을 요구합니다. 이는 악성 소프트웨어가 자격 증명을 훔치는 것을 방지합니다.</p>
+
+                <h2>작동 방식</h2>
+
+                <ol>
+                    <li>프로그램이 LocalKeys를 통해 시크릿을 요청</li>
+                    <li>LocalKeys가 승인 대화 상자를 표시</li>
+                    <li>접근을 허용하거나 거부 선택</li>
+                    <li>("항상 허용" 선택 시) 선택이 기억됨</li>
+                </ol>
+
+                <h2>접근 수준</h2>
+
+                <table>
+                    <tr>
+                        <th>수준</th>
+                        <th>설명</th>
+                        <th>권장 대상</th>
+                    </tr>
+                    <tr>
+                        <td><strong>한 번 허용</strong></td>
+                        <td>이 세션에만 접근 허용</td>
+                        <td>테스트, 일회성 스크립트</td>
+                    </tr>
+                    <tr>
+                        <td><strong>항상 허용</strong></td>
+                        <td>이 애플리케이션을 신뢰할 수 있는 것으로 기억</td>
+                        <td>개발 도구, 신뢰할 수 있는 앱</td>
+                    </tr>
+                    <tr>
+                        <td><strong>거부</strong></td>
+                        <td>시크릿 접근 차단</td>
+                        <td>알 수 없거나 의심스러운 프로그램</td>
+                    </tr>
+                </table>
+
+                <h2>신뢰할 수 있는 애플리케이션 관리</h2>
+
+                <p>신뢰할 수 있는 애플리케이션 보기 및 관리:</p>
+
+                <ol>
+                    <li>LocalKeys 설정 열기</li>
+                    <li>"접근 제어" 또는 "신뢰할 수 있는 앱"으로 이동</li>
+                    <li>애플리케이션 목록 검토</li>
+                    <li>더 이상 신뢰하지 않는 앱 제거</li>
+                </ol>
+
+                <h2>애플리케이션 식별</h2>
+
+                <p>LocalKeys는 다음과 같이 애플리케이션을 식별합니다:</p>
+
+                <ul>
+                    <li><strong>프로세스 이름:</strong> 실행 파일 이름</li>
+                    <li><strong>경로:</strong> 실행 파일의 전체 경로</li>
+                    <li><strong>서명 (macOS):</strong> 코드 서명 인증서</li>
+                </ul>
+
+                <div class="guide-note">
+                    <div class="guide-note-title">💡 참고</div>
+                    <p>macOS에서 LocalKeys는 코드 서명을 확인하여 앱이 변조되지 않았는지 확인합니다.</p>
+                </div>
+
+                <h2>프로젝트별 권한</h2>
+
+                <p>특정 프로젝트에만 접근을 허용할 수 있습니다:</p>
+
+                <pre><code># "myproject" 시크릿에만 접근 허용
+localkeys run -p myproject npm start</code></pre>
+
+                <p>애플리케이션은 지정된 프로젝트의 시크릿만 받게 됩니다.</p>
+
+                <h2>감사 로그</h2>
+
+                <p>LocalKeys는 모든 접근 요청을 기록합니다:</p>
+
+                <ul>
+                    <li>설정 → 접근 로그에서 확인</li>
+                    <li>어떤 앱이 시크릿을 요청했는지 확인</li>
+                    <li>접근이 허용되었는지 거부되었는지 검토</li>
+                </ul>
+
+                <h2>모범 사례</h2>
+
+                <ul>
+                    <li>신뢰하는 애플리케이션에만 "항상 허용" 부여</li>
+                    <li>신뢰할 수 있는 애플리케이션 목록을 정기적으로 검토</li>
+                    <li>익숙하지 않은 접근 요청에 주의</li>
+                    <li>가능하면 프로젝트별 권한 사용</li>
+                </ul>
+
+                <div class="guide-warning">
+                    <div class="guide-warning-title">⚠️ 보안 팁</div>
+                    <p>예상치 못한 접근 요청이 표시되면 거부하고 출처를 조사하세요.</p>
+                </div>
+
+                <nav class="guide-nav">
+                    <a href="/ko/guide/secrets/">
+                        <div class="guide-nav-label">← 이전</div>
+                        <div class="guide-nav-title">시크릿</div>
+                    </a>
+                    <a href="/ko/guide/gui/">
+                        <div class="guide-nav-label">다음 →</div>
+                        <div class="guide-nav-title">GUI 애플리케이션</div>
+                    </a>
+                </nav>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 LocalKeys by PrivateStater. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="/ko/">홈</a>
+                    <a href="/ko/pricing">가격</a>
+                    <a href="/ko/guide">가이드</a>
+                    <a href="mailto:stater@privatestater.com">지원</a>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

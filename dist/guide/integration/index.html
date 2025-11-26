@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/x-icon" href="/assets/logo/icon.png" />
+        <title>IDE Integration - LocalKeys Guide</title>
+        <meta name="description" content="Integrate LocalKeys with your favorite IDE." />
+        <link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css" />
+        <link rel="stylesheet" href="/style.css" />
+    </head>
+
+    <body>
+        <script src="/common.js"></script>
+
+        <div class="language-alert" id="languageAlert">
+            <div class="language-alert-content">
+                <div class="language-alert-text">이 웹사이트는 한국어도 지원합니다. 한국어 웹사이트로 이동할까요?</div>
+                <div class="language-alert-actions">
+                    <a href="/ko/guide/integration/" class="btn-language-switch">한국어로 보기</a>
+                </div>
+            </div>
+        </div>
+
+        <header class="site-header">
+            <div class="header-content">
+                <div class="tabs-container">
+                    <a href="/" class="tab-link">
+                        <div class="tab"><img src="/assets/logo/icon.png" class="tab-icon" alt="Logo" />LocalKeys</div>
+                    </a>
+                    <a href="/pricing" class="tab-link">
+                        <div class="tab">Pricing</div>
+                    </a>
+                    <a href="/guide" class="tab-link">
+                        <div class="tab active">Guide</div>
+                    </a>
+                    <a href="mailto:stater@privatestater.com" class="tab-link">
+                        <div class="tab">Support</div>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="guide-layout">
+            <aside class="guide-sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Getting Started</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/">Introduction</a></li>
+                        <li><a href="/guide/installation/">Installation</a></li>
+                        <li><a href="/guide/quick-start/">Quick Start</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Features</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/vault/">Vault Management</a></li>
+                        <li><a href="/guide/secrets/">Secrets</a></li>
+                        <li><a href="/guide/access-control/">Access Control</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Usage</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/gui/">GUI Application</a></li>
+                        <li><a href="/guide/cli/">CLI Commands</a></li>
+                        <li><a href="/guide/integration/" class="active">IDE Integration</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Advanced</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/security/">Security</a></li>
+                        <li><a href="/guide/backup/">Backup & Restore</a></li>
+                        <li><a href="/guide/faq/">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-lang-switch">
+                    <a href="/guide/integration/" class="active">EN</a>
+                    <a href="/ko/guide/integration/">한국어</a>
+                </div>
+            </aside>
+
+            <main class="guide-content">
+                <h1>IDE Integration</h1>
+
+                <p>LocalKeys works with any IDE or development environment through the CLI.</p>
+
+                <h2>VS Code</h2>
+
+                <h3>Using Tasks</h3>
+                <p>Configure VS Code tasks to run commands through LocalKeys:</p>
+
+                <pre><code>// .vscode/tasks.json
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Start Dev Server",
+      "type": "shell",
+      "command": "localkeys run npm run dev",
+      "problemMatcher": []
+    }
+  ]
+}

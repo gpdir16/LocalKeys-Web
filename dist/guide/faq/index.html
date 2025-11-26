@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/x-icon" href="/assets/logo/icon.png" />
+        <title>FAQ - LocalKeys Guide</title>
+        <meta name="description" content="Frequently asked questions about LocalKeys." />
+        <link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css" />
+        <link rel="stylesheet" href="/style.css" />
+    </head>
+
+    <body>
+        <script src="/common.js"></script>
+
+        <div class="language-alert" id="languageAlert">
+            <div class="language-alert-content">
+                <div class="language-alert-text">이 웹사이트는 한국어도 지원합니다. 한국어 웹사이트로 이동할까요?</div>
+                <div class="language-alert-actions">
+                    <a href="/ko/guide/faq/" class="btn-language-switch">한국어로 보기</a>
+                </div>
+            </div>
+        </div>
+
+        <header class="site-header">
+            <div class="header-content">
+                <div class="tabs-container">
+                    <a href="/" class="tab-link">
+                        <div class="tab"><img src="/assets/logo/icon.png" class="tab-icon" alt="Logo" />LocalKeys</div>
+                    </a>
+                    <a href="/pricing" class="tab-link">
+                        <div class="tab">Pricing</div>
+                    </a>
+                    <a href="/guide" class="tab-link">
+                        <div class="tab active">Guide</div>
+                    </a>
+                    <a href="mailto:stater@privatestater.com" class="tab-link">
+                        <div class="tab">Support</div>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="guide-layout">
+            <aside class="guide-sidebar">
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Getting Started</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/">Introduction</a></li>
+                        <li><a href="/guide/installation/">Installation</a></li>
+                        <li><a href="/guide/quick-start/">Quick Start</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Features</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/vault/">Vault Management</a></li>
+                        <li><a href="/guide/secrets/">Secrets</a></li>
+                        <li><a href="/guide/access-control/">Access Control</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Usage</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/gui/">GUI Application</a></li>
+                        <li><a href="/guide/cli/">CLI Commands</a></li>
+                        <li><a href="/guide/integration/">IDE Integration</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-section">
+                    <div class="sidebar-title">Advanced</div>
+                    <ul class="sidebar-nav">
+                        <li><a href="/guide/security/">Security</a></li>
+                        <li><a href="/guide/backup/">Backup & Restore</a></li>
+                        <li><a href="/guide/faq/" class="active">FAQ</a></li>
+                    </ul>
+                </div>
+
+                <div class="sidebar-lang-switch">
+                    <a href="/guide/faq/" class="active">EN</a>
+                    <a href="/ko/guide/faq/">한국어</a>
+                </div>
+            </aside>
+
+            <main class="guide-content">
+                <h1>Frequently Asked Questions</h1>
+
+                <h2>General</h2>
+
+                <h3>What is LocalKeys?</h3>
+                <p>LocalKeys is a local-first secret manager for developers. It stores your API keys, passwords, and other sensitive data in an encrypted vault on your local machine.</p>
+
+                <h3>How much does LocalKeys cost?</h3>
+                <p>LocalKeys requires a one-time purchase. See our <a href="/pricing">pricing page</a> for details.</p>
+
+                <h3>Does LocalKeys require an internet connection?</h3>
+                <p>No. LocalKeys works completely offline. Your secrets never leave your computer.</p>
+
+                <h3>What platforms are supported?</h3>
+                <p>LocalKeys has been tested and verified working on macOS 26 and Windows 11.</p>
+
+                <h2>Security</h2>
+
+                <h3>How secure is LocalKeys?</h3>
+                <p>LocalKeys uses AES-256-GCM encryption with PBKDF2-SHA256 key derivation (4,000,000 iterations). This makes brute-force attacks extremely time-consuming.</p>
+
+                <h3>Can you access my secrets?</h3>
+                <p>No. Your secrets are encrypted with your master password, which we never see or store. Even if someone accessed your vault file, they couldn't read it without your password.</p>
+
+                <h3>What happens if I forget my master password?</h3>
+                <p>Unfortunately, your secrets cannot be recovered without the master password. This is by design for security. Always keep a secure backup of your password.</p>
+
+                <h3>Is it safe to store my vault backup in the cloud?</h3>
+                <p>Yes, as long as your master password is strong. The vault file is encrypted and useless without the password.</p>
+
+                <h2>Usage</h2>
+
+                <h3>Can I use LocalKeys with any programming language?</h3>
+                <p>Yes. LocalKeys injects secrets as environment variables, which are available in all programming languages.</p>
+
+                <h3>How do I share secrets with my team?</h3>
+                <p>LocalKeys is designed for individual use. For team sharing, consider team-focused solutions for production environments.</p>
+
+                <h3>Does LocalKeys work with Docker?</h3>
+                <p>Yes. You can run your Docker commands with LocalKeys to inject secrets. See the <a href="/guide/integration/">IDE Integration</a> guide.</p>
+
+                <h2>Troubleshooting</h2>
+
+                <h3>CLI command not found</h3>
+                <p>Make sure the LocalKeys CLI is in your PATH. See the <a href="/guide/installation/">installation guide</a> for setup instructions.</p>
+
+                <h3>Access request not appearing</h3>
+                <p>Ensure LocalKeys is running in the background. Check your system tray/menu bar for the LocalKeys icon.</p>
+
+                <h3>Secrets not being injected</h3>
+                <ul>
+                    <li>Verify you're using <code>localkeys run --project=myapp -- your-command</code></li>
+                    <li>Check that the secrets exist in the correct project with <code>localkeys get myapp KEY</code></li>
+                    <li>Ensure you approved the access request</li>
+                </ul>
+
+                <h2>Billing & License</h2>
+
+                <h3>How does the license work?</h3>
+                <p>LocalKeys licenses are per-user. One license covers all your personal devices.</p>
+
+                <h3>Is there a refund policy?</h3>
+                <p>Yes, we offer a 14-day money-back guarantee if you're not satisfied.</p>
+
+                <h3>Do I get free updates?</h3>
+                <p>Yes, all purchases include free updates for the major version purchased (e.g., all 1.x updates).</p>
+
+                <h2>Still have questions?</h2>
+                <p>Contact us at <a href="mailto:stater@privatestater.com">stater@privatestater.com</a> and we'll be happy to help!</p>
+
+                <nav class="guide-nav">
+                    <a href="/guide/backup/">
+                        <div class="guide-nav-label">← Previous</div>
+                        <div class="guide-nav-title">Backup & Restore</div>
+                    </a>
+                    <div></div>
+                </nav>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 LocalKeys by PrivateStater. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="/">Home</a>
+                    <a href="/pricing">Pricing</a>
+                    <a href="/guide">Guide</a>
+                    <a href="mailto:stater@privatestater.com">Support</a>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>
