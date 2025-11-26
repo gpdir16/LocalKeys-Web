@@ -55,7 +55,7 @@
                 <div class="sidebar-section">
                     <div class="sidebar-title">기능</div>
                     <ul class="sidebar-nav">
-                        <li><a href="/ko/guide/vault/">볼트 관리</a></li>
+                        <li><a href="/ko/guide/vault/">금고 관리</a></li>
                         <li><a href="/ko/guide/secrets/">시크릿</a></li>
                         <li><a href="/ko/guide/access-control/">접근 제어</a></li>
                     </ul>
@@ -87,92 +87,56 @@
 
             <main class="guide-content">
                 <h1>빠른 시작</h1>
+                <p>LocalKeys를 사용하는 첫 단계를 안내해드리겠습니다.<br />먼저 설치 후 시작해 주세요!</p>
 
-                <p>이 가이드는 5분 안에 LocalKeys를 설정하고 첫 번째 시크릿을 보호하는 방법을 안내합니다.</p>
+                <h2>1단계: 금고 생성</h2>
 
-                <h2>1단계: 볼트 생성</h2>
-
-                <p>LocalKeys를 처음 실행하면 볼트를 생성하라는 메시지가 표시됩니다.</p>
-
-                <ol>
-                    <li>LocalKeys 열기</li>
-                    <li>"새 볼트 생성" 클릭</li>
-                    <li>강력한 마스터 비밀번호 선택</li>
-                    <li>비밀번호 확인</li>
-                </ol>
+                <p>LocalKeys를 처음 실행하면 금고를 생성하라는 메시지가 표시됩니다.<br />안전한 비밀번호를 설정하고 잘 기억하세요.</p>
 
                 <div class="guide-warning">
-                    <div class="guide-warning-title">⚠️ 중요</div>
-                    <p>마스터 비밀번호는 복구할 수 없습니다. 안전한 곳에 보관하세요!</p>
+                    <div class="guide-warning-title">주의</div>
+                    <p>마스터 비밀번호는 복구할 수 없습니다. 안전한 곳에 보관하세요.</p>
                 </div>
-
-                <h2>2단계: 첫 번째 시크릿 추가</h2>
-
-                <h3>방법 A: .env 파일에서 가져오기</h3>
-
-                <ol>
-                    <li>도구 모음에서 "가져오기" 클릭</li>
-                    <li>기존 <code>.env</code> 파일 선택</li>
-                    <li>감지된 시크릿 검토</li>
-                    <li>"모두 가져오기" 클릭</li>
-                </ol>
-
-                <h3>방법 B: 수동으로 추가</h3>
-
-                <ol>
-                    <li>"시크릿 추가" 클릭</li>
-                    <li>키 이름 입력 (예: <code>API_KEY</code>)</li>
-                    <li>시크릿 값 입력</li>
-                    <li>"저장" 클릭</li>
-                </ol>
-
-                <h2>3단계: 프로젝트에서 시크릿 사용</h2>
-
-                <p>프로젝트 디렉토리로 이동하여 LocalKeys를 통해 애플리케이션을 실행하세요:</p>
-
-                <pre><code># 기존: npm start
-localkeys run npm start
-
-# 특정 프로젝트로
-localkeys run --project myapp npm start</code></pre>
-
-                <p>LocalKeys가 시크릿을 환경 변수로 자동 주입합니다.</p>
-
-                <h2>4단계: 접근 승인</h2>
-
-                <p>프로세스가 처음 시크릿을 요청하면 승인 대화 상자가 표시됩니다:</p>
-
-                <ul>
-                    <li><strong>한 번 허용:</strong> 이 세션에만 접근 허용</li>
-                    <li><strong>항상 허용:</strong> 이 애플리케이션에 대한 선택을 기억</li>
-                    <li><strong>거부:</strong> 시크릿 접근 차단</li>
-                </ul>
 
                 <div class="guide-note">
-                    <div class="guide-note-title">💡 팁</div>
-                    <p>설정 → 접근 제어에서 신뢰할 수 있는 애플리케이션을 관리할 수 있습니다.</p>
+                    <div class="guide-note-title">안내</div>
+                    <p>CLI를 설치하라는 메시지가 뜨면 설치하는것이 좋습니다. 그래야 LocalKeys의 기능들을 제대로 사용할수 있습니다.</p>
                 </div>
 
-                <h2>예제 워크플로우</h2>
+                <h2>2단계: 프로젝트 추가</h2>
+                <p>프로젝트는 금고 내에 저장되는 시크릿들의 그룹입니다.<br />각 개발 프로젝트별로 분리해 만드는것을 추천합니다.</p>
 
-                <pre><code># 1. 프로젝트로 이동
-cd ~/projects/my-node-app
+                <ol>
+                    <li>메인 화면에서 Add Project 클릭</li>
+                    <li>프로젝트 이름 입력</li>
+                    <li>Add Project 버튼 클릭</li>
+                </ol>
 
-# 2. LocalKeys로 실행
-localkeys run npm start
+                <h2>3단계: 시크릿 추가</h2>
+                <p>프로젝트는 금고 내에 저장되는 시크릿들의 그룹입니다.<br />각 개발 프로젝트별로 분리해 만드는것을 추천합니다.</p>
 
-# 3. 앱에서 시크릿 사용 가능!
-# process.env.API_KEY 사용 가능</code></pre>
+                <ol>
+                    <li>방금 생성한 프로젝트 클릭</li>
+                    <li>Add Secret 클릭</li>
+                    <li>기존에 .env에 저장되어있던 시크릿들을 하나씩 추가</li>
+                </ol>
 
-                <h2>다음 단계</h2>
+                <h2>4단계: 기존 .env 삭제</h2>
+                <p>모두 LocalKeys로 시크릿들을 이동했다면 기존 개발 환경에서 사용하던 .env 파일을 삭제해주세요.</p>
 
-                <p>기본 사항을 익혔으니, 더 많은 기능을 탐색해 보세요:</p>
+                <ol>
+                    <li>VSCode 등의 에디터나 IDE 열기</li>
+                    <li>로컬 머신에 저장된 .env 삭제</li>
+                </ol>
 
-                <ul>
-                    <li><a href="/ko/guide/vault/">볼트 관리</a> - 프로젝트별 시크릿 정리</li>
-                    <li><a href="/ko/guide/cli/">CLI 명령어</a> - 전체 CLI 참조</li>
-                    <li><a href="/ko/guide/access-control/">접근 제어</a> - 권한 세부 조정</li>
-                </ul>
+                <h2>5단계: 개발환경 실행해보기</h2>
+                <p>이제 설정이 모두 끝났으며 사용할 준비가 되었습니다.<br>이 예시에서는 NodeJS 프로젝트를 NPM으로 실행합니다. 원하는대로 바꿔서 실행할수 있습니다.</p>
+
+                <ol>
+                    <li>VSCode 등의 에디터나 IDE에서 프로젝트를 열고 터미널을 열기</li>
+                    <li>예시: <code>localkeys run --project=myapp -- npm start</code></li>
+                    <li>이제 다음부터 npm start 대신 위의 명령어를 이용해서 실행하실수 있습니다.</li>
+                </ol>
 
                 <nav class="guide-nav">
                     <a href="/ko/guide/installation/">
@@ -181,7 +145,7 @@ localkeys run npm start
                     </a>
                     <a href="/ko/guide/vault/">
                         <div class="guide-nav-label">다음 →</div>
-                        <div class="guide-nav-title">볼트 관리</div>
+                        <div class="guide-nav-title">금고 관리</div>
                     </a>
                 </nav>
             </main>
