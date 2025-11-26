@@ -55,8 +55,6 @@
                 <div class="sidebar-section">
                     <div class="sidebar-title">Features</div>
                     <ul class="sidebar-nav">
-                        <li><a href="/guide/vault/">Vault Management</a></li>
-                        <li><a href="/guide/secrets/">Secrets</a></li>
                         <li><a href="/guide/access-control/">Access Control</a></li>
                     </ul>
                 </div>
@@ -66,7 +64,6 @@
                     <ul class="sidebar-nav">
                         <li><a href="/guide/gui/">GUI Application</a></li>
                         <li><a href="/guide/cli/">CLI Commands</a></li>
-                        <li><a href="/guide/integration/">IDE Integration</a></li>
                     </ul>
                 </div>
 
@@ -87,72 +84,41 @@
 
             <main class="guide-content">
                 <h1>Installation</h1>
-                
-                <p>LocalKeys is available for macOS and Windows. Follow the instructions below for your operating system.</p>
+                <p>LocalKeys is available for macOS and Windows. Follow the instructions for your operating system.</p>
 
-                <h2>Tested Platforms</h2>
-                
+                <h2>System Requirements</h2>
+
                 <ul>
-                    <li><strong>macOS:</strong> Tested and working on macOS 26</li>
-                    <li><strong>Windows:</strong> Tested and working on Windows 11</li>
+                    <li><strong>macOS:</strong> macOS 15 or later</li>
+                    <li><strong>Windows:</strong> Windows 10 or later</li>
+                    <li><strong>Storage:</strong> 100MB of free disk space</li>
                 </ul>
 
                 <h2>macOS Installation</h2>
 
-                <h3>Direct Download</h3>
-                
                 <ol>
-                    <li>Download the latest <code>.dmg</code> file from the official website</li>
+                    <li>Download the latest <code>.dmg</code> file from the website</li>
                     <li>Open the downloaded file</li>
                     <li>Drag LocalKeys to your Applications folder</li>
                     <li>Launch LocalKeys from Applications</li>
                 </ol>
 
                 <div class="guide-note">
-                    <div class="guide-note-title">💡 Note</div>
-                    <p>On first launch, macOS may show a security warning. Right-click the app and select "Open" to bypass this.</p>
+                    <div class="guide-note-title">Note</div>
+                    <p>On first launch, macOS may show a security warning about an unsigned app. Go to System Settings > Privacy & Security and scroll down to allow "LocalKeys".</p>
                 </div>
 
                 <h2>Windows Installation</h2>
 
-                <h3>Installer</h3>
-                
                 <ol>
-                    <li>Download the latest <code>.exe</code> installer from the official website</li>
+                    <li>Download the latest <code>.exe</code> installer from the website</li>
                     <li>Run the installer</li>
                     <li>Follow the installation wizard</li>
                     <li>Launch LocalKeys from the Start menu</li>
                 </ol>
 
-                <h2>CLI Setup</h2>
-
-                <p>The CLI tool is bundled with the desktop application. After installing LocalKeys, add the CLI to your PATH:</p>
-
-                <h3>macOS / Linux</h3>
-                
-                <pre><code># Add to your .zshrc or .bashrc
-export PATH="$PATH:/Applications/LocalKeys.app/Contents/Resources/bin"</code></pre>
-
-                <h3>Windows</h3>
-                
-                <p>The installer automatically adds LocalKeys CLI to your system PATH.</p>
-
-                <h2>Verify Installation</h2>
-
-                <p>Open a terminal and run:</p>
-
-                <pre><code>localkeys --version</code></pre>
-
-                <p>You should see the version number if the installation was successful.</p>
-
-                <h2>Vault Location</h2>
-
-                <p>Your vault is stored at:</p>
-
-                <ul>
-                    <li><strong>macOS:</strong> <code>~/.localkeys</code></li>
-                    <li><strong>Windows:</strong> <code>%USERPROFILE%\.localkeys</code></li>
-                </ul>
+                <h2>CLI Tool Installation</h2>
+                <p>The CLI tool is bundled with the desktop app. After installing LocalKeys, you can install it during initial setup or by clicking the ... button on the main screen.</p>
 
                 <nav class="guide-nav">
                     <a href="/guide/">

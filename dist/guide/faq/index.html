@@ -55,8 +55,6 @@
                 <div class="sidebar-section">
                     <div class="sidebar-title">Features</div>
                     <ul class="sidebar-nav">
-                        <li><a href="/guide/vault/">Vault Management</a></li>
-                        <li><a href="/guide/secrets/">Secrets</a></li>
                         <li><a href="/guide/access-control/">Access Control</a></li>
                     </ul>
                 </div>
@@ -66,7 +64,6 @@
                     <ul class="sidebar-nav">
                         <li><a href="/guide/gui/">GUI Application</a></li>
                         <li><a href="/guide/cli/">CLI Commands</a></li>
-                        <li><a href="/guide/integration/">IDE Integration</a></li>
                     </ul>
                 </div>
 
@@ -93,68 +90,70 @@
                 <h3>What is LocalKeys?</h3>
                 <p>LocalKeys is a local-first secret manager for developers. It stores your API keys, passwords, and other sensitive data in an encrypted vault on your local machine.</p>
 
-                <h3>How much does LocalKeys cost?</h3>
-                <p>LocalKeys requires a one-time purchase. See our <a href="/pricing">pricing page</a> for details.</p>
+                <h3>Is LocalKeys free?</h3>
+                <p>No. LocalKeys is paid software. However, if you're facing financial difficulties or are a student, please contact us and we'll provide a free license.</p>
 
-                <h3>Does LocalKeys require an internet connection?</h3>
-                <p>No. LocalKeys works completely offline. Your secrets never leave your computer.</p>
+                <h3>Does LocalKeys work offline?</h3>
+                <p>Yes. After initial installation/setup, LocalKeys works completely offline. Your secrets never leave your computer.</p>
 
                 <h3>What platforms are supported?</h3>
-                <p>LocalKeys has been tested and verified working on macOS 26 and Windows 11.</p>
+                <p>LocalKeys supports macOS and Windows. Linux support is planned.<br />It has been tested and verified working on macOS 26 Tahoe (Apple Silicon) and Windows 11 (Arm and x64).</p>
 
                 <h2>Security</h2>
 
                 <h3>How secure is LocalKeys?</h3>
-                <p>LocalKeys uses AES-256-GCM encryption with PBKDF2-SHA256 key derivation (4,000,000 iterations). This makes brute-force attacks extremely time-consuming.</p>
+                <p>
+                    LocalKeys uses AES-256-GCM encryption with PBKDF2-SHA256 key derivation. This is military-grade encryption that would take billions of years to crack with current technology.<br />LocalKeys' PBKDF2-SHA256 uses 4,000,000 iterations and 256-bit length.
+                </p>
 
-                <h3>Can you access my secrets?</h3>
-                <p>No. Your secrets are encrypted with your master password, which we never see or store. Even if someone accessed your vault file, they couldn't read it without your password.</p>
+                <h3>Can I forget my master password?</h3>
+                <p>Never forget it. Your secrets cannot be recovered without the master password, so always remember it or store it in a password manager.</p>
 
-                <h3>What happens if I forget my master password?</h3>
-                <p>Unfortunately, your secrets cannot be recovered without the master password. This is by design for security. Always keep a secure backup of your password.</p>
+                <h3>Is it safe to store vault backups in non-E2EE clouds?</h3>
+                <p>Yes, since LocalKeys' vault is already encrypted, you can safely store it even in clouds without end-to-end encryption like Google Drive, Dropbox, OneDrive, etc.</p>
 
-                <h3>Is it safe to store my vault backup in the cloud?</h3>
-                <p>Yes, as long as your master password is strong. The vault file is encrypted and useless without the password.</p>
+                <div class="guide-note">
+                    <div class="guide-note-title">Note</div>
+                    <p>
+                        For maximum security, it's better to use verified third-party tools like Cryptomator or Veracrypt, or cloud services that support E2EE from the start (iCloud with ADP enabled, Filen, Proton Drive, etc.).
+                    </p>
+                </div>
 
                 <h2>Usage</h2>
 
                 <h3>Can I use LocalKeys with any programming language?</h3>
-                <p>Yes. LocalKeys injects secrets as environment variables, which are available in all programming languages.</p>
+                <p>Yes. LocalKeys injects secrets as environment variables, which are available in all programming languages. However, if it doesn't work, please let me know. I'll fix it quickly.</p>
 
                 <h3>How do I share secrets with my team?</h3>
-                <p>LocalKeys is designed for individual use. For team sharing, consider team-focused solutions for production environments.</p>
+                <p>
+                    LocalKeys is designed for individual use. For team sharing, you need to export secrets to an encrypted file and share it.<br>
+                    However, if needed, I'm willing to develop a cloud-based version of LocalKeys. Please contact me if you need this.
+                </p>
 
-                <h3>Does LocalKeys work with Docker?</h3>
-                <p>Yes. You can run your Docker commands with LocalKeys to inject secrets. See the <a href="/guide/integration/">IDE Integration</a> guide.</p>
+                <h3>Can I have multiple vaults?</h3>
+                <p>Currently LocalKeys supports one vault per installation. You can use the project feature within the vault to organize your secrets.</p>
 
                 <h2>Troubleshooting</h2>
 
-                <h3>CLI command not found</h3>
-                <p>Make sure the LocalKeys CLI is in your PATH. See the <a href="/guide/installation/">installation guide</a> for setup instructions.</p>
+                <h3>CLI doesn't work.</h3>
+                <p>Check if LocalKeys CLI is installed, and if it's already installed, try removing and reinstalling it. (This may resolve PATH-related issues)</p>
 
                 <h3>Access request not appearing</h3>
                 <p>Ensure LocalKeys is running in the background. Check your system tray/menu bar for the LocalKeys icon.</p>
 
-                <h3>Secrets not being injected</h3>
-                <ul>
-                    <li>Verify you're using <code>localkeys run --project=myapp -- your-command</code></li>
-                    <li>Check that the secrets exist in the correct project with <code>localkeys get myapp KEY</code></li>
-                    <li>Ensure you approved the access request</li>
-                </ul>
-
                 <h2>Billing & License</h2>
 
                 <h3>How does the license work?</h3>
-                <p>LocalKeys licenses are per-user. One license covers all your personal devices.</p>
+                <p>LocalKeys licenses are per-user, not per-device. One purchase allows you to use LocalKeys on all your devices.</p>
 
                 <h3>Is there a refund policy?</h3>
-                <p>Yes, we offer a 14-day money-back guarantee if you're not satisfied.</p>
+                <p>Yes, if you're not satisfied, you can request a refund within 7 days. Please send me a direct email or request a refund through the Paddle consumer center within 7 days of purchase.</p>
 
-                <h3>Do I get free updates?</h3>
-                <p>Yes, all purchases include free updates for the major version purchased (e.g., all 1.x updates).</p>
+                <h3>Do I get future updates?</h3>
+                <p>Yes, you'll receive all future version updates.</p>
 
                 <h2>Still have questions?</h2>
-                <p>Contact us at <a href="mailto:stater@privatestater.com">stater@privatestater.com</a> and we'll be happy to help!</p>
+                <p>Contact us at <a href="mailto:stater@privatestater.com">stater@privatestater.com</a> and include "LocalKeys" in your message!</p>
 
                 <nav class="guide-nav">
                     <a href="/guide/backup/">

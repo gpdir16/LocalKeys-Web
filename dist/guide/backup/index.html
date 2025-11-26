@@ -55,8 +55,6 @@
                 <div class="sidebar-section">
                     <div class="sidebar-title">Features</div>
                     <ul class="sidebar-nav">
-                        <li><a href="/guide/vault/">Vault Management</a></li>
-                        <li><a href="/guide/secrets/">Secrets</a></li>
                         <li><a href="/guide/access-control/">Access Control</a></li>
                     </ul>
                 </div>
@@ -66,7 +64,6 @@
                     <ul class="sidebar-nav">
                         <li><a href="/guide/gui/">GUI Application</a></li>
                         <li><a href="/guide/cli/">CLI Commands</a></li>
-                        <li><a href="/guide/integration/">IDE Integration</a></li>
                     </ul>
                 </div>
 
@@ -87,128 +84,41 @@
 
             <main class="guide-content">
                 <h1>Backup & Restore</h1>
-
-                <p>Regular backups protect you from data loss. This guide covers backup strategies for your LocalKeys vault.</p>
+                <p>
+                    LocalKeys' vault consists of a single folder, making it easy to backup or copy.<br />
+                    All vault data is encrypted, so as long as you've set a secure password, there's no security threat even if you store it on external SSDs, cloud storage, messengers, email, etc.
+                </p>
 
                 <h2>Vault Location</h2>
-
-                <p>Your vault is stored at:</p>
+                <p>The vault file is stored at:</p>
 
                 <ul>
                     <li><strong>macOS:</strong> <code>~/.localkeys</code></li>
-                    <li><strong>Windows:</strong> <code>%USERPROFILE%\.localkeys</code></li>
+                    <li><strong>Windows:</strong> <code>C:\Users\%username%\.localkeys</code></li>
                 </ul>
-
-                <h2>Manual Backup</h2>
-
-                <h3>Via GUI</h3>
-                <ol>
-                    <li>Open LocalKeys Settings</li>
-                    <li>Go to Backup & Restore</li>
-                    <li>Click "Create Backup"</li>
-                    <li>Choose a save location</li>
-                </ol>
-
-                <h3>Via File System</h3>
-                <p>Simply copy the vault directory to a safe location:</p>
-
-                <pre><code># macOS
-cp -r ~/.localkeys ~/backups/localkeys-$(date +%Y%m%d)
-
-# Windows (PowerShell)
-Copy-Item -Recurse "$env:USERPROFILE\.localkeys" "D:\backups\localkeys-$(Get-Date -Format yyyyMMdd)"</code></pre>
-
-                <div class="guide-warning">
-                    <div class="guide-warning-title">⚠️ Important</div>
-                    <p>Always close LocalKeys before copying the vault to ensure data integrity.</p>
-                </div>
-
-                <h2>Restore from Backup</h2>
-
-                <h3>Via GUI</h3>
-                <ol>
-                    <li>Open LocalKeys Settings</li>
-                    <li>Go to Backup & Restore</li>
-                    <li>Click "Restore from Backup"</li>
-                    <li>Select your backup file</li>
-                    <li>Enter your master password</li>
-                </ol>
-
-                <h3>Via File System</h3>
-                <ol>
-                    <li>Close LocalKeys</li>
-                    <li>Replace the current vault file with your backup</li>
-                    <li>Open LocalKeys and unlock with your master password</li>
-                </ol>
-
-                <h2>Backup Best Practices</h2>
-
-                <ul>
-                    <li>Back up regularly (at least weekly)</li>
-                    <li>Store backups in multiple locations</li>
-                    <li>Encrypt backups if storing in cloud storage</li>
-                    <li>Test restoring from backup periodically</li>
-                    <li>Keep your master password safe (backups are useless without it)</li>
-                </ul>
-
-                <h2>Secure Backup Storage</h2>
-
-                <h3>Recommended Locations</h3>
-                <table>
-                    <tr>
-                        <th>Location</th>
-                        <th>Pros</th>
-                        <th>Cons</th>
-                    </tr>
-                    <tr>
-                        <td>External Drive</td>
-                        <td>Offline, fast</td>
-                        <td>Can be lost/damaged</td>
-                    </tr>
-                    <tr>
-                        <td>Encrypted Cloud</td>
-                        <td>Accessible anywhere</td>
-                        <td>Relies on service</td>
-                    </tr>
-                    <tr>
-                        <td>USB Drive (in safe)</td>
-                        <td>Very secure</td>
-                        <td>Less convenient</td>
-                    </tr>
-                </table>
 
                 <div class="guide-note">
-                    <div class="guide-note-title">💡 Remember</div>
-                    <p>Your vault backup is encrypted with your master password. Without the password, the backup is useless—but also secure.</p>
+                    <div class="guide-note-title">Note</div>
+                    <p>
+                        The vault folder is hidden by default.<br />
+                        To view it, press Cmd+Shift+.(Dot) on macOS, or enable "Show hidden items" on Windows.
+                    </p>
                 </div>
 
-                <h2>Automated Backups</h2>
-
-                <p>Set up automatic backups using system tools:</p>
-
-                <h3>macOS (with launchd)</h3>
-                <pre><code># Create a backup script
-#!/bin/bash
-cp ~/Library/Application\ Support/LocalKeys/vault.db \
-   ~/Dropbox/Backups/localkeys-vault.db</code></pre>
-
-                <h3>Windows (with Task Scheduler)</h3>
-                <ol>
-                    <li>Open Task Scheduler</li>
-                    <li>Create a new task</li>
-                    <li>Set trigger (daily/weekly)</li>
-                    <li>Action: Run backup script</li>
-                </ol>
+                <h2>Manual Backup</h2>
+                <p>
+                    You can backup by copying the vault folder to your desired location.<br>
+                    You can store it anywhere you want such as external SSD, cloud, messenger, email, etc.<br>
+                    To prevent data loss, you should close LocalKeys first before backing up.
+                </p>
 
                 <h2>Migration</h2>
-
-                <p>To move LocalKeys to a new computer:</p>
+                <p>To transfer LocalKeys to a new computer:</p>
 
                 <ol>
-                    <li>Create a backup on your old computer</li>
-                    <li>Install LocalKeys on the new computer</li>
-                    <li>Copy the backup to the new computer</li>
-                    <li>Restore from the backup</li>
+                    <li>Backup vault from existing device</li>
+                    <li>Install LocalKeys on new computer</li>
+                    <li>Copy backed up vault to new device</li>
                 </ol>
 
                 <nav class="guide-nav">

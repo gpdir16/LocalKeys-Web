@@ -55,8 +55,6 @@
                 <div class="sidebar-section">
                     <div class="sidebar-title">Features</div>
                     <ul class="sidebar-nav">
-                        <li><a href="/guide/vault/">Vault Management</a></li>
-                        <li><a href="/guide/secrets/">Secrets</a></li>
                         <li><a href="/guide/access-control/">Access Control</a></li>
                     </ul>
                 </div>
@@ -66,7 +64,6 @@
                     <ul class="sidebar-nav">
                         <li><a href="/guide/gui/">GUI Application</a></li>
                         <li><a href="/guide/cli/" class="active">CLI Commands</a></li>
-                        <li><a href="/guide/integration/">IDE Integration</a></li>
                     </ul>
                 </div>
 
@@ -87,83 +84,39 @@
 
             <main class="guide-content">
                 <h1>CLI Commands</h1>
-
-                <p>LocalKeys provides a powerful command-line interface for managing secrets without leaving your terminal.</p>
-
-                <h2>Basic Commands</h2>
-
-                <h3>localkeys list</h3>
-
-                <p>List all projects.</p>
-
-                <pre><code>localkeys list
-
-Example output:
-  myapp
-  backend-api
-  mobile-app</code></pre>
-
-                <h3>localkeys set</h3>
-
-                <p>Set or update a secret.</p>
-
-                <pre><code>localkeys set &lt;project&gt; &lt;key&gt; &lt;value&gt;
-
-Examples:
-  localkeys set myapp API_KEY "sk-1234567890"
-  localkeys set backend-api DATABASE_URL "postgres://user:pass@host/db"</code></pre>
-
-                <h3>localkeys get</h3>
-
-                <p>Get a specific secret value.</p>
-
-                <pre><code>localkeys get &lt;project&gt; &lt;key&gt;
-
-Examples:
-  localkeys get myapp API_KEY
-  localkeys get backend-api DATABASE_URL</code></pre>
-
-                <h3>localkeys run</h3>
-
-                <p>Run a command with secrets injected as environment variables.</p>
-
-                <pre><code>localkeys run --project=&lt;project&gt; -- &lt;command&gt;
-
-Examples:
-  localkeys run --project=myapp -- npm start
-  localkeys run --project=backend-api -- node server.js
-  localkeys run --project=myapp -- python main.py</code></pre>
+                <p>
+                    LocalKeys provides a command-line interface for managing secrets without leaving your terminal.<br />
+                    You can also run commands like npm start with secrets stored in LocalKeys.
+                </p>
 
                 <div class="guide-note">
-                    <div class="guide-note-title">💡 Note</div>
-                    <p>Use <code>--</code> to separate LocalKeys options from the command you want to run.</p>
+                    <div class="guide-note-title">Note</div>
+                    <p>
+                        If you didn't install the CLI during initial setup, you can install it by clicking the ... button at the top of the main menu.
+                    </p>
                 </div>
 
-                <h2>Example Workflow</h2>
+                <h2>All Commands</h2>
+                <pre><code>Usage:
+    localkeys <command> [options]
 
-                <pre><code># 1. Create a project and add secrets
-localkeys set myapp API_KEY "sk-1234567890"
-localkeys set myapp DATABASE_URL "postgres://localhost/mydb"
+Commands:
+    run --project=<project> <command>   Run command with environment variables
+    get <project> <key>                 Get secret value
+    set <project> <key> <value>         Set secret value
+    list                                List all projects
+    help                                Show this help</code></pre>
 
-# 2. Check your projects
-localkeys list
-
-# 3. Verify a secret
-localkeys get myapp API_KEY
-
-# 4. Run your app with secrets
-localkeys run --project=myapp -- npm start</code></pre>
-
-                <h2>Help</h2>
-
-                <h3>localkeys help</h3>
-
-                <pre><code>localkeys help
-localkeys --help</code></pre>
-
-                <h3>localkeys version</h3>
-
-                <pre><code>localkeys --version</code></pre>
+                <nav class="guide-nav">
+                    <a href="/guide/gui/">
+                        <div class="guide-nav-label">← Previous</div>
+                        <div class="guide-nav-title">GUI Application</div>
+                    </a>
+                    <a href="/guide/security/">
+                        <div class="guide-nav-label">Next →</div>
+                        <div class="guide-nav-title">Security</div>
+                    </a>
+                </nav>
             </main>
         </div>
 

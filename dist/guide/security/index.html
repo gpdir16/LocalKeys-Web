@@ -55,8 +55,6 @@
                 <div class="sidebar-section">
                     <div class="sidebar-title">Features</div>
                     <ul class="sidebar-nav">
-                        <li><a href="/guide/vault/">Vault Management</a></li>
-                        <li><a href="/guide/secrets/">Secrets</a></li>
                         <li><a href="/guide/access-control/">Access Control</a></li>
                     </ul>
                 </div>
@@ -66,7 +64,6 @@
                     <ul class="sidebar-nav">
                         <li><a href="/guide/gui/">GUI Application</a></li>
                         <li><a href="/guide/cli/">CLI Commands</a></li>
-                        <li><a href="/guide/integration/">IDE Integration</a></li>
                     </ul>
                 </div>
 
@@ -87,63 +84,32 @@
 
             <main class="guide-content">
                 <h1>Security</h1>
-
-                <p>LocalKeys is built with security as the top priority. This page explains how your secrets are protected.</p>
+                <p>LocalKeys is designed with security as the top priority. This page explains how your secrets are protected.</p>
 
                 <h2>Encryption</h2>
 
-                <h3>At Rest</h3>
+                <h3>Encryption at Rest</h3>
                 <p>Your secrets are encrypted using:</p>
                 <ul>
                     <li><strong>Algorithm:</strong> AES-256-GCM</li>
                     <li><strong>Key derivation:</strong> PBKDF2-SHA256</li>
-                    <li><strong>Iterations:</strong> 4,000,000</li>
-                    <li><strong>Salt:</strong> 32 bytes (unique per vault)</li>
-                </ul>
-
-                <h3>In Memory</h3>
-                <ul>
-                    <li>Secrets are decrypted only when needed</li>
-                    <li>Decrypted values are cleared from memory after use</li>
-                    <li>Vault locks after inactivity (coming soon)</li>
+                    <li><strong>Salt:</strong> 32 bytes</li>
                 </ul>
 
                 <h2>Key Derivation</h2>
-
-                <p>Your master password is never stored. Instead, it's used to derive an encryption key:</p>
+                <p>Your master password is never stored. Instead, it is used to derive an encryption key:</p>
 
                 <pre><code>Master Password
       ↓
-   PBKDF2-SHA256 (4,000,000 iterations)
+PBKDF2-SHA256
       ↓
-  Encryption Key (256-bit)</code></pre>
+Encryption Key (256-bit)</code></pre>
 
-                <p>PBKDF2 parameters:</p>
+                <p>PBKDF2-SHA256 parameters:</p>
                 <ul>
-                    <li>Hash function: SHA-256</li>
                     <li>Iterations: 4,000,000</li>
                     <li>Key length: 32 bytes (256-bit)</li>
                     <li>Salt length: 32 bytes</li>
-                </ul>
-
-                <p>AES-256-GCM parameters:</p>
-                <ul>
-                    <li>IV: 16 bytes</li>
-                    <li>Auth Tag: 16 bytes</li>
-                </ul>
-
-                <div class="guide-note">
-                    <div class="guide-note-title">💡 Why PBKDF2?</div>
-                    <p>With 4 million iterations, PBKDF2-SHA256 makes brute-force attacks extremely time-consuming and costly.</p>
-                </div>
-
-                <h2>Access Control Security</h2>
-
-                <p>When a process requests secrets, LocalKeys shows an approval dialog. You can choose to:</p>
-                <ul>
-                    <li>Allow once (for this session only)</li>
-                    <li>Always allow (remember this application)</li>
-                    <li>Deny access</li>
                 </ul>
 
                 <h2>Vault File</h2>
@@ -155,19 +121,23 @@
                     </tr>
                     <tr>
                         <td>Secret keys</td>
-                        <td>Yes</td>
+                        <td>Encrypted</td>
                     </tr>
                     <tr>
                         <td>Secret values</td>
-                        <td>Yes</td>
+                        <td>Encrypted</td>
                     </tr>
                     <tr>
                         <td>Project names</td>
-                        <td>Yes</td>
+                        <td>Encrypted</td>
                     </tr>
                     <tr>
-                        <td>Metadata (timestamps)</td>
-                        <td>Yes</td>
+                        <td>Access logs</td>
+                        <td>Encrypted</td>
+                    </tr>
+                    <tr>
+                        <td>Metadata</td>
+                        <td>Encrypted</td>
                     </tr>
                     <tr>
                         <td>Salt</td>
@@ -188,43 +158,36 @@
                 <h3>General Security</h3>
                 <ul>
                     <li>Keep LocalKeys updated</li>
-                    <li>Review trusted applications regularly</li>
                     <li>Back up your vault securely</li>
+                    <li>Lock when not in use</li>
                 </ul>
 
                 <div class="guide-warning">
-                    <div class="guide-warning-title">⚠️ Security Alert</div>
-                    <p>If you suspect your vault has been compromised, change all your secrets immediately and create a new vault with a new master password.</p>
+                    <div class="guide-warning-title">Warning</div>
+                    <p>If you suspect your vault has been compromised, change all your secrets immediately and delete the existing vault folder (~/.localkeys) before creating a new vault with a new master password.</p>
                 </div>
-
-                <h2>Tested Platforms</h2>
-
-                <ul>
-                    <li>✅ macOS 26 - Tested and working</li>
-                    <li>✅ Windows 11 - Tested and working</li>
-                </ul>
 
                 <h2>Threat Model</h2>
 
                 <p>LocalKeys protects against:</p>
                 <ul>
-                    <li>✅ Malicious programs reading your secrets</li>
-                    <li>✅ Accidental secret exposure in git</li>
-                    <li>✅ Offline brute-force attacks</li>
-                    <li>✅ Memory dump attacks (secrets cleared after use)</li>
+                    <li>Malicious programs reading your secrets</li>
+                    <li>Accidental secret exposure in git</li>
+                    <li>Offline brute-force attacks</li>
+                    <li>Physical access to a locked vault</li>
                 </ul>
 
                 <p>LocalKeys does NOT protect against:</p>
                 <ul>
-                    <li>❌ Keyloggers capturing your master password</li>
-                    <li>❌ Full system compromise (root/admin access)</li>
-                    <li>❌ Physical access to an unlocked vault</li>
+                    <li>Keyloggers capturing your master password</li>
+                    <li>Full system compromise</li>
+                    <li>Physical access to an unlocked vault</li>
                 </ul>
 
                 <nav class="guide-nav">
-                    <a href="/guide/integration/">
+                    <a href="/guide/cli/">
                         <div class="guide-nav-label">← Previous</div>
-                        <div class="guide-nav-title">IDE Integration</div>
+                        <div class="guide-nav-title">CLI Commands</div>
                     </a>
                     <a href="/guide/backup/">
                         <div class="guide-nav-label">Next →</div>

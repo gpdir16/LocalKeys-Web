@@ -55,8 +55,6 @@
                 <div class="sidebar-section">
                     <div class="sidebar-title">Features</div>
                     <ul class="sidebar-nav">
-                        <li><a href="/guide/vault/">Vault Management</a></li>
-                        <li><a href="/guide/secrets/">Secrets</a></li>
                         <li><a href="/guide/access-control/">Access Control</a></li>
                     </ul>
                 </div>
@@ -66,7 +64,6 @@
                     <ul class="sidebar-nav">
                         <li><a href="/guide/gui/">GUI Application</a></li>
                         <li><a href="/guide/cli/">CLI Commands</a></li>
-                        <li><a href="/guide/integration/">IDE Integration</a></li>
                     </ul>
                 </div>
 
@@ -87,100 +84,65 @@
 
             <main class="guide-content">
                 <h1>Quick Start</h1>
+                <p>Let's guide you through your first steps with LocalKeys.<br />Please start after installation!</p>
 
-                <p>This guide will help you set up LocalKeys and secure your first secrets in under 5 minutes.</p>
+                <h2>Step 1: Create Vault</h2>
 
-                <h2>Step 1: Create Your Vault</h2>
-
-                <p>When you first launch LocalKeys, you'll be prompted to create a vault.</p>
-
-                <ol>
-                    <li>Open LocalKeys</li>
-                    <li>Click "Create New Vault"</li>
-                    <li>Choose a strong master password</li>
-                    <li>Confirm your password</li>
-                </ol>
+                <p>When you first launch LocalKeys, you'll be prompted to create a vault.<br />Set a secure password and remember it well.</p>
 
                 <div class="guide-warning">
-                    <div class="guide-warning-title">⚠️ Important</div>
-                    <p>Your master password cannot be recovered. Store it somewhere safe!</p>
+                    <div class="guide-warning-title">Warning</div>
+                    <p>Your master password cannot be recovered. Store it in a safe place.</p>
                 </div>
 
-                <h2>Step 2: Add Your First Secret</h2>
+                <div class="guide-note">
+                    <div class="guide-note-title">Note</div>
+                    <p>If prompted to install CLI, it's recommended to install it. This will allow you to fully use LocalKeys' features.</p>
+                </div>
 
-                <h3>Option A: Import from .env file</h3>
-
-                <ol>
-                    <li>Click "Import" in the toolbar</li>
-                    <li>Select your existing <code>.env</code> file</li>
-                    <li>Review the detected secrets</li>
-                    <li>Click "Import All"</li>
-                </ol>
-
-                <h3>Option B: Add manually</h3>
+                <h2>Step 2: Add Project</h2>
+                <p>A project is a group of secrets stored in your vault.<br />We recommend creating separate projects for each development project.</p>
 
                 <ol>
-                    <li>Click "Add Secret"</li>
-                    <li>Enter the key name (e.g., <code>API_KEY</code>)</li>
-                    <li>Enter the secret value</li>
-                    <li>Click "Save"</li>
+                    <li>Click Add Project on the main screen</li>
+                    <li>Enter project name</li>
+                    <li>Click Add Project button</li>
                 </ol>
 
-                <h2>Step 3: Use Secrets in Your Project</h2>
+                <h2>Step 3: Add Secrets</h2>
+                <p>A project is a group of secrets stored in your vault.<br />We recommend creating separate projects for each development project.</p>
 
-                <p>Navigate to your project directory and run your application through LocalKeys:</p>
+                <ol>
+                    <li>Click on the project you just created</li>
+                    <li>Click Add Secret</li>
+                    <li>Add secrets one by one that were previously stored in .env</li>
+                </ol>
 
-                <pre><code># Run with secrets injected
-localkeys run --project=myapp -- npm start
+                <h2>Step 4: Delete Existing .env</h2>
+                <p>Once you've moved all secrets to LocalKeys, delete the existing .env file from your development environment.</p>
 
-# Or for other commands
-localkeys run --project=myapp -- node server.js</code></pre>
+                <ol>
+                    <li>Open editor or IDE like VSCode</li>
+                    <li>Delete .env stored on local machine</li>
+                </ol>
 
-                <p>LocalKeys will inject your secrets as environment variables automatically.</p>
+                <h2>Step 5: Run Development Environment</h2>
+                <p>Now you're all set and ready to use.<br>This example runs a NodeJS project with NPM. You can modify it to run however you want.</p>
 
-                <h2>Step 4: Approve Access</h2>
-
-                <p>When a process requests secrets for the first time, you'll see an approval dialog:</p>
-
-                <ul>
-                    <li><strong>Allow Once:</strong> Grant access for this session only</li>
-                    <li><strong>Always Allow:</strong> Remember this choice for this application</li>
-                    <li><strong>Deny:</strong> Block access to secrets</li>
-                </ul>
-
-                <h2>Example Workflow</h2>
-
-                <pre><code># 1. Add secrets to a project
-localkeys set myapp API_KEY "sk-1234567890"
-localkeys set myapp DATABASE_URL "postgres://localhost/mydb"
-
-# 2. Check your projects
-localkeys list
-
-# 3. Run your app with secrets
-localkeys run --project=myapp -- npm start
-
-# 4. Your app now has access to secrets!
-# process.env.API_KEY is available</code></pre>
-
-                <h2>What's Next?</h2>
-
-                <p>Now that you have the basics down, explore more features:</p>
-
-                <ul>
-                    <li><a href="/guide/vault/">Vault Management</a> - Organize secrets by project</li>
-                    <li><a href="/guide/cli/">CLI Commands</a> - Full CLI reference</li>
-                    <li><a href="/guide/access-control/">Access Control</a> - Fine-tune permissions</li>
-                </ul>
+                <ol>
+                    <li>Open project in an editor or IDE like VSCode and open terminal</li>
+                    <li>Example: <code>localkeys run --project=myapp -- npm start</code></li>
+                    <li>From now on, you can use the above command instead of npm start.</li>
+                </ol>
 
                 <nav class="guide-nav">
                     <a href="/guide/installation/">
                         <div class="guide-nav-label">← Previous</div>
                         <div class="guide-nav-title">Installation</div>
                     </a>
-                    <a href="/guide/vault/">
+                    <a href="/guide/access-control/">
                         <div class="guide-nav-label">Next →</div>
-                        <div class="guide-nav-title">Vault Management</div>
+                        <div class="guide-nav-title">Access Control</div>
                     </a>
                 </nav>
             </main>
