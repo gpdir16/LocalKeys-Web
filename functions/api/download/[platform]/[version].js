@@ -49,6 +49,24 @@ export async function onRequestGet(context) {
     }
 
     try {
+        // R2 바인딩 확인
+        if (!context.env || !context.env.INSTALLER_BUCKET) {
+            return new Response(
+                JSON.stringify({
+                    error: "R2 bucket not configured",
+                    debug: {
+                        hasEnv: !!context.env,
+                        envKeys: context.env ? Object.keys(context.env) : [],
+                        hint: "INSTALLER_BUCKET binding이 Cloudflare Pages Settings에서 설정되어 있는지 확인하세요",
+                    },
+                }),
+                {
+                    status: 500,
+                    headers: { "Content-Type": "application/json" },
+                }
+            );
+        }
+
         // R2 버킷에서 파일 가져오기
         const object = await context.env.INSTALLER_BUCKET.get(platformConfig.fileName);
 
@@ -58,6 +76,7 @@ export async function onRequestGet(context) {
                 JSON.stringify({
                     error: "File not found",
                     fileName: platformConfig.fileName,
+                    hint: "R2 버킷에 해당 파일이 업로드되어 있는지 확인하세요",
                 }),
                 {
                     status: 404,
