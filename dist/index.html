@@ -85,93 +85,11 @@
                     No program can access your secrets without your approval.
                 </p>
 
-                <!-- 폼 시작 -->
-                <div class="notibox">
-                    <h2><span class="glow-text">Join the waitlist</span> and enjoy a 50% discount.</h2>
-
-                    <form id="waitlist-form">
-                        <input type="text" name="name" placeholder="Name" required />
-                        <input type="email" name="email" placeholder="Email@example.com" required />
-                        <button type="submit">Join →</button>
-                        <p id="message"></p>
-                    </form>
-
-                    <!-- 할인 혜택 박스 -->
-                    <div class="discount-benefits">
-                        <div class="discount-timeline">
-                            <div class="progress-line"></div>
-
-                            <div class="timeline-item regular">
-                                <div class="timeline-content">
-                                    <div class="tier-title">First 2 users</div>
-                                    <div class="discount-percent">60% OFF</div>
-                                    <p>First user benefit</p>
-                                </div>
-                            </div>
-
-                            <div class="timeline-item t10">
-                                <div class="timeline-content">
-                                    <div class="tier-title">First 10 users</div>
-                                    <div class="discount-percent">50% OFF</div>
-                                    <p>Limited early bird special</p>
-                                </div>
-                            </div>
-
-                            <div class="timeline-item regular">
-                                <div class="timeline-content">
-                                    <div class="tier-title">Pre-Launch</div>
-                                    <div class="discount-percent">30% OFF</div>
-                                    <p>Before official release</p>
-                                </div>
-                            </div>
-
-                            <div class="timeline-item regular">
-                                <div class="timeline-content">
-                                    <div class="tier-title">Post-launch</div>
-                                    <div class="discount-percent">Full Price</div>
-                                    <p>No discount available</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <!-- 구매 버튼 -->
+                <div class="cta-buttons">
+                    <a href="https://id.privatestater.com/buy?product=localkeys" class="btn btn-primary">Buy Now - $7.99</a>
+                    <a href="/update" class="btn-text-link">Already purchased?</a>
                 </div>
-
-                <script>
-                    const form = document.querySelector("#waitlist-form");
-                    const message = document.querySelector("#message");
-
-                    form.addEventListener("submit", async (e) => {
-                        e.preventDefault();
-
-                        const formData = {
-                            name: form.name.value,
-                            email: form.email.value,
-                        };
-
-                        try {
-                            const response = await fetch("/api/subscribe", {
-                                method: "POST",
-                                headers: { "Content-Type": "application/json" },
-                                body: JSON.stringify(formData),
-                            });
-
-                            const result = await response.json();
-
-                            if (response.ok) {
-                                message.textContent = result.message;
-                                message.style.color = "green";
-                                form.reset();
-                            } else {
-                                message.textContent = result.error;
-                                message.style.color = "red";
-                            }
-                        } catch (error) {
-                            message.textContent = "An error occurred";
-                            message.style.color = "red";
-                        }
-                    });
-                </script>
-                <!-- 폼 끝 -->
 
                 <!--<button onclick="location.href='/dashboard'" class="btn">Download - Mac & Windows</button>-->
 

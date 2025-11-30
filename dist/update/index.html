@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link rel="icon" type="image/x-icon" href="/assets/logo/icon.png" />
+        <title>LocalKeys - Download</title>
+        <meta name="description" content="Download LocalKeys - Local-based secret manager" />
+
+        <link rel="canonical" href="https://localkeys.privatestater.com/update/">
+
+        <link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css" />
+        <link rel="stylesheet" href="/style.css" />
+    </head>
+
+    <body>
+        <script src="/common.js"></script>
+
+        <!-- 언어 변경 알림창 -->
+        <div class="language-alert" id="languageAlert">
+            <div class="language-alert-content">
+                <div class="language-alert-text">이 웹사이트는 한국어도 지원합니다. 한국어 웹사이트로 이동할까요?</div>
+                <div class="language-alert-actions">
+                    <a href="/ko/update/" class="btn-language-switch">한국어로 보기</a>
+                </div>
+            </div>
+        </div>
+
+        <header class="site-header">
+            <div class="header-content">
+                <div class="tabs-container">
+                    <a href="/" class="tab-link">
+                        <div class="tab"><img src="/assets/logo/icon.png" class="tab-icon" alt="Logo" />LocalKeys</div>
+                    </a>
+                    <a href="/pricing" class="tab-link">
+                        <div class="tab">Pricing</div>
+                    </a>
+                    <a href="/guide" class="tab-link">
+                        <div class="tab">Guide</div>
+                    </a>
+                    <a href="mailto:stater@privatestater.com" class="tab-link">
+                        <div class="tab">Support</div>
+                    </a>
+                </div>
+            </div>
+        </header>
+
+        <div class="container">
+            <section class="hero">
+                <h1><span class="glow-text">Download LocalKeys</span></h1>
+                <p>
+                    Thank you for purchasing LocalKeys!<br />
+                    Select your platform to download the latest version.
+                </p>
+
+                <div class="download-options">
+                    <a id="download-mac" href="#" class="btn btn-primary">Download for macOS</a>
+                    <a id="download-win" href="#" class="btn btn-primary">Download for Windows</a>
+                </div>
+
+                <p class="download-info">
+                    Current Version: <strong id="current-version">Loading...</strong><br />
+                    If you haven't purchased yet, <a href="https://id.privatestater.com/buy?product=localkeys">buy here</a>.
+                </p>
+            </section>
+        </div>
+
+        <script>
+            // version API에서 버전 정보를 가져와 다운로드 링크 설정
+            async function loadVersion() {
+                try {
+                    const response = await fetch('/api/version');
+                    const data = await response.json();
+                    const version = data.version;
+
+                    // 버전 표시 업데이트
+                    document.getElementById('current-version').textContent = version;
+
+                    // 다운로드 링크 업데이트
+                    document.getElementById('download-mac').href = `/installer/LocalKeys-macOS-${version}.dmg`;
+                    document.getElementById('download-win').href = `/installer/LocalKeys-Windows-${version}.exe`;
+                } catch (error) {
+                    document.getElementById('current-version').textContent = 'Error loading version';
+                }
+            }
+
+            loadVersion();
+        </script>
+
+        <footer class="footer">
+            <div class="footer-content">
+                <p>&copy; 2025 LocalKeys by PrivateStater. All rights reserved.</p>
+                <div class="footer-links">
+                    <a href="/">Home</a>
+                    <a href="/pricing">Pricing</a>
+                    <a href="mailto:stater@privatestater.com">Support</a>
+                </div>
+            </div>
+        </footer>
+    </body>
+</html>

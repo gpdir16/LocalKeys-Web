@@ -115,6 +115,44 @@ a {
     font-size: 1em;
     border: none;
     cursor: pointer;
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* CTA 버튼 영역 */
+.cta-buttons {
+    display: flex;
+    gap: 16px;
+    margin-top: 30px;
+    flex-wrap: wrap;
+    align-items: center;
+}
+
+.btn-primary {
+    background-color: dodgerblue;
+    color: #fff;
+    padding: 16px 32px;
+    font-size: 1.1em;
+    text-decoration: none;
+    display: inline-block;
+}
+
+.btn-primary:hover {
+    background-color: #1a7fd4;
+}
+
+/* 텍스트 링크 스타일 (강조 없음) */
+.btn-text-link {
+    color: #888;
+    text-decoration: none;
+    font-size: 1em;
+    display: inline-block;
+    padding: 8px;
+}
+
+.btn-text-link:hover {
+    color: #aaa;
+    text-decoration: underline;
 }
 
 .features {
@@ -185,11 +223,6 @@ a {
     will-change: transform;
 }
 
-.integrations {
-    margin-top: 80px;
-    text-align: center;
-}
-
 .footer {
     margin-top: 100px;
     padding: 40px 20px;
@@ -236,123 +269,6 @@ a {
     }
 }
 
-/* waitlist */
-.notibox {
-    background: rgba(255, 255, 255, 0.05);
-    padding: 5px 30px 30px 30px;
-    border: 1px solid var(--color-border);
-}
-
-.notibox form {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    align-items: center;
-}
-
-.notibox input {
-    background: rgba(255, 255, 255, 0.1);
-    border: none;
-    padding: 15px;
-    color: #fff;
-    flex: 1;
-    min-width: 200px;
-    box-sizing: border-box;
-    font-size: 15px;
-}
-
-.notibox button {
-    background: dodgerblue;
-    border: none;
-    padding: 15px 30px;
-    cursor: pointer;
-    color: #fff;
-    flex-shrink: 0;
-    width: 200px;
-    font-size: 15px;
-    margin-right: -10px;
-}
-
-.notibox button:hover {
-    background: rgba(19, 137, 250, 0.8);
-}
-
-.notibox h2 {
-    font-size: 30px;
-    margin: 20px 0;
-}
-
-/* 할인 혜택 박스 */
-.discount-benefits {
-    margin-top: 25px;
-    background: rgba(255, 255, 255, 0.05);
-}
-
-.discount-timeline {
-    display: flex;
-    position: relative;
-    margin-top: 10px;
-}
-
-.progress-line {
-    position: absolute;
-    z-index: 2;
-    height: 100%;
-    width: 43%;
-    background: linear-gradient(90deg, #101c2b 0%, #101c2b 40%, #15263a 50%, #101c2b 60%, #101c2b 100%);
-    background-size: 200% 100%;
-    animation: timelineFlow 2s linear infinite;
-}
-
-@keyframes timelineFlow {
-    0% {
-        background-position: 200% 50%;
-    }
-    100% {
-        background-position: 0% 50%;
-    }
-}
-
-.timeline-item {
-    flex: 1;
-    text-align: end;
-    position: relative;
-    z-index: 3;
-}
-
-.timeline-content {
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px solid var(--color-border);
-    padding: 15px 12px 8px 12px;
-}
-
-.tier-title {
-    font-weight: bold;
-    font-size: 13px;
-    color: #ccc;
-    margin-bottom: 4px;
-}
-
-.discount-percent {
-    font-size: 15px;
-    font-weight: bold;
-    margin-bottom: 4px;
-    display: block;
-}
-.timeline-item.t10 .discount-percent {
-    color: #fbbf24;
-}
-
-.timeline-item.regular .discount-percent {
-    color: #999;
-}
-
-.timeline-item p {
-    margin: 0;
-    font-size: 12px;
-    color: #aaa;
-}
-
 /* 가격 */
 .pricing-cards {
     display: flex;
@@ -377,6 +293,39 @@ a {
 
 .feature-check {
     color: #4ade80;
+}
+
+/* 가격 카드 버튼 */
+.pricing-buttons {
+    margin-top: 20px;
+}
+
+.pricing-buttons .btn {
+    display: block;
+    text-align: center;
+    width: 100%;
+    box-sizing: border-box;
+    margin-bottom: 12px;
+}
+
+.pricing-buttons .btn-text-link {
+    display: block;
+    text-align: center;
+    width: 100%;
+    margin-top: 8px;
+}
+
+/* 다운로드 페이지 */
+.download-options {
+    display: flex;
+    gap: 16px;
+    margin-top: 40px;
+    flex-wrap: wrap;
+}
+
+.download-info {
+    margin-top: 60px;
+    color: #888;
 }
 
 /* 이미지 박스 */

@@ -85,93 +85,11 @@
                     그 어떤 프로세스도 승인 없이 시크릿을 사용할수 없습니다.
                 </p>
 
-                <!-- 폼 시작 -->
-                <div class="notibox">
-                    <h2><span class="glow-text">출시시 알림을 받고</span> 덤으로 50% 할인도 받으세요</h2>
-
-                    <form id="waitlist-form">
-                        <input type="text" name="name" placeholder="이름" required />
-                        <input type="email" name="email" placeholder="이메일@example.com" required />
-                        <button type="submit">가입 →</button>
-                        <p id="message"></p>
-                    </form>
-
-                    <!-- 할인 혜택 박스 -->
-                    <div class="discount-benefits">
-                        <div class="discount-timeline">
-                            <div class="progress-line"></div>
-
-                            <div class="timeline-item regular">
-                                <div class="timeline-content">
-                                    <div class="tier-title">첫 2명</div>
-                                    <div class="discount-percent">60% 할인</div>
-                                    <p>첫 사용자 혜택</p>
-                                </div>
-                            </div>
-
-                            <div class="timeline-item t10">
-                                <div class="timeline-content">
-                                    <div class="tier-title">첫 10명</div>
-                                    <div class="discount-percent">50% 할인</div>
-                                    <p>얼리버드 혜택</p>
-                                </div>
-                            </div>
-
-                            <div class="timeline-item regular">
-                                <div class="timeline-content">
-                                    <div class="tier-title">출시 전</div>
-                                    <div class="discount-percent">30% 할인</div>
-                                    <p>정식 출시 전</p>
-                                </div>
-                            </div>
-
-                            <div class="timeline-item regular">
-                                <div class="timeline-content">
-                                    <div class="tier-title">출시 후</div>
-                                    <div class="discount-percent">정식 가격</div>
-                                    <p>할인 없이 정가만 제공</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
+                <!-- 구매 버튼 -->
+                <div class="cta-buttons">
+                    <a href="https://id.privatestater.com/buy?product=localkeys" class="btn btn-primary">지금 구매 - $7.99</a>
+                    <a href="/update" class="btn-text-link">이미 구매하셨나요?</a>
                 </div>
-
-                <script>
-                    const form = document.querySelector("#waitlist-form");
-                    const message = document.querySelector("#message");
-
-                    form.addEventListener("submit", async (e) => {
-                        e.preventDefault();
-
-                        const formData = {
-                            name: form.name.value,
-                            email: form.email.value,
-                        };
-
-                        try {
-                            const response = await fetch("/api/subscribe", {
-                                method: "POST",
-                                headers: { "Content-Type": "application/json" },
-                                body: JSON.stringify(formData),
-                            });
-
-                            const result = await response.json();
-
-                            if (response.ok) {
-                                message.textContent = result.message;
-                                message.style.color = "green";
-                                form.reset();
-                            } else {
-                                message.textContent = result.error;
-                                message.style.color = "red";
-                            }
-                        } catch (error) {
-                            message.textContent = "죄송합니다. 서버 연결중 오류가 발생했습니다.";
-                            message.style.color = "red";
-                        }
-                    });
-                </script>
-                <!-- 폼 끝 -->
 
                 <!--<button onclick="location.href='/dashboard'" class="btn">Download - Mac & Windows</button>-->
 
