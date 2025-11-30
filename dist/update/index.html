@@ -76,9 +76,9 @@
                     // 버전 표시 업데이트
                     document.getElementById('current-version').textContent = version;
 
-                    // 다운로드 링크 업데이트
-                    document.getElementById('download-mac').href = `/installer/LocalKeys-macOS-${version}.dmg`;
-                    document.getElementById('download-win').href = `/installer/LocalKeys-Windows-${version}.exe`;
+                    // 다운로드 링크 업데이트 (R2 프록시 API 사용)
+                    document.getElementById('download-mac').href = `/api/download/macos/${version}`;
+                    document.getElementById('download-win').href = `/api/download/windows/${version}`;
                 } catch (error) {
                     document.getElementById('current-version').textContent = 'Error loading version';
                 }
