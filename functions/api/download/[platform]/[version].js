@@ -5,14 +5,16 @@
 export async function onRequestGet(context) {
     const { platform, version } = context.params;
 
-    // 플랫폼별 파일명 매핑
+    // 플랫폼별 파일명 매핑 (R2 경로: {version}/{fileName})
     const fileMap = {
         macos: {
             fileName: `LocalKeys-macOS-${version}.dmg`,
+            r2Path: `${version}/LocalKeys-macOS-${version}.dmg`,
             contentType: "application/x-apple-diskimage",
         },
         windows: {
             fileName: `LocalKeys-Windows-${version}.exe`,
+            r2Path: `${version}/LocalKeys-Windows-${version}.exe`,
             contentType: "application/vnd.microsoft.portable-executable",
         },
     };
@@ -67,16 +69,16 @@ export async function onRequestGet(context) {
             );
         }
 
-        // R2 버킷에서 파일 가져오기
-        const object = await context.env.INSTALLER_BUCKET.get(platformConfig.fileName);
+        // R2 버킷에서 파일 가져오기 (버전 폴더 구조)
+        const object = await context.env.INSTALLER_BUCKET.get(platformConfig.r2Path);
 
         // 파일이 없는 경우
         if (!object) {
             return new Response(
                 JSON.stringify({
                     error: "File not found",
-                    fileName: platformConfig.fileName,
-                    hint: "R2 버킷에 해당 파일이 업로드되어 있는지 확인하세요",
+                    r2Path: platformConfig.r2Path,
+                    hint: "R2 버킷에 해당 경로에 파일이 업로드되어 있는지 확인하세요",
                 }),
                 {
                     status: 404,
