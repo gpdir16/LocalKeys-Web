@@ -90,12 +90,23 @@
                     <a href="https://id.privatestater.com/buy?product=localkeys" class="btn btn-primary">지금 구매 - 9,900원</a>
                     <a href="/update" class="btn-text-link">이미 구매하셨나요? 다운로드하세요.</a>
                 </div>
-                <p style="color: #888; font-size: 0.9em; margin-top: 16px;">원화 결제시 정가인 $7.99보다 약 15% 저렴하게 구입 가능합니다. (1,466원 환율 기준)</p>
+                <p style="color: #888; font-size: 0.9em; margin-top: 16px">원화 결제시 정가인 $7.99보다 약 15% 저렴하게 구입 가능합니다. (1,466원 환율 기준)</p>
 
                 <!--<button onclick="location.href='/dashboard'" class="btn">Download - Mac & Windows</button>-->
 
                 <section class="hero-screenshot">
-                    <img id="hero-preview-img" src="/assets/preview/1.png" alt="LocalKeys 앱 미리보기" />
+                    <!-- 영상 탭 -->
+                    <div class="video-tabs">
+                        <button class="video-tab active" data-video="gui">GUI</button>
+                        <button class="video-tab" data-video="cli">CLI</button>
+                    </div>
+                    <!-- 영상 컨테이너 -->
+                    <div class="video-container">
+                        <video id="hero-video" controls autoplay muted playsinline>
+                            <source src="/assets/preview/en-gui.mp4" type="video/mp4" />
+                            Your browser does not support the video tag.
+                        </video>
+                    </div>
                 </section>
             </section>
 
@@ -108,12 +119,12 @@
                 <div class="feature">
                     <h3>😌 쉬운 사용</h3>
                     <p>복잡한 설정을 하지 않아도 됩니다.<br />기존 .env 파일을 LocalKeys로 옮기기만 하면 됩니다.</p>
-                    <p style="font-size: 0.9em; margin-top: 12px;"><a href="/ko/guide/quick-start">빠른 시작 가이드 →</a></p>
+                    <p style="font-size: 0.9em; margin-top: 12px"><a href="/ko/guide/quick-start">빠른 시작 가이드 →</a></p>
                 </div>
                 <div class="feature">
                     <h3>🔐 최강의 보안</h3>
                     <p>모든 데이터는 AES-256-GCM 기반 강력한 암호화로 로컬에 저장됩니다. 강한 비밀번호를 사용하면, 오프라인 무차별 대입 공격도 사실상 불가능합니다.</p>
-                    <p style="font-size: 0.9em; margin-top: 12px;"><a href="/ko/guide/security">보안에 대해 더 알아보기 →</a></p>
+                    <p style="font-size: 0.9em; margin-top: 12px"><a href="/ko/guide/security">보안에 대해 더 알아보기 →</a></p>
                 </div>
                 <div class="feature">
                     <h3>🧑‍💻 개인 개발자 친화적</h3>
@@ -161,40 +172,51 @@
         </footer>
 
         <script>
-            const heroImg = document.querySelector(".hero-screenshot img");
+            // 영상 탭 전환
+            const videoTabs = document.querySelectorAll(".video-tab");
+            const heroVideo = document.getElementById("hero-video");
 
-            let isFlat = false;
+            // 영상 맵핑
+            const videoMap = {
+                gui: "/assets/preview/en-gui.mp4",
+                cli: "/assets/preview/en-cli.mp4",
+            };
 
-            window.addEventListener("scroll", () => {
-                if (window.scrollY > 50) {
-                    heroImg.style.transform = "none";
-                    heroImg.style.boxShadow = "0 5px 15px rgba(0,0,0,0.2)";
-                    isFlat = true;
-                    heroImg.classList.add("interactive-tilt");
-                } else {
-                    heroImg.style.transform = "perspective(800px) rotateX(8deg)";
-                    heroImg.style.boxShadow = "0 1px 160px rgba(19,137,250,0.5)";
-                    isFlat = false;
-                    heroImg.classList.remove("interactive-tilt");
-                }
+            // 탭 클릭 이벤트
+            videoTabs.forEach((tab) => {
+                tab.addEventListener("click", () => {
+                    const videoType = tab.dataset.video;
+
+                    // 모든 탭 비활성화
+                    videoTabs.forEach((t) => t.classList.remove("active"));
+
+                    // 클릭한 탭 활성화
+                    tab.classList.add("active");
+
+                    // 영상 변경
+                    heroVideo.src = videoMap[videoType];
+                    heroVideo.load();
+                    heroVideo.play();
+                });
             });
 
-            heroImg.addEventListener("mousemove", (e) => {
-                if (isFlat) {
-                    const bounds = heroImg.getBoundingClientRect();
-                    const x = e.clientX - bounds.left;
-                    const y = e.clientY - bounds.top;
-                    const centerX = bounds.width / 2;
-                    const centerY = bounds.height / 2;
-                    const rotateX = (y - centerY) / 40;
-                    const rotateY = (centerX - x) / 120;
-                    heroImg.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.02)`;
-                }
-            });
+            // 영상 종료 시 자동 탭 전환
+            heroVideo.addEventListener("ended", () => {
+                const currentTab = document.querySelector(".video-tab.active");
+                const currentType = currentTab.dataset.video;
 
-            heroImg.addEventListener("mouseleave", () => {
-                if (!isFlat) return;
-                heroImg.style.transform = "none";
+                // GUI 끝나면 CLI로, CLI 끝나면 GUI로
+                const nextType = currentType === "gui" ? "cli" : "gui";
+                const nextTab = document.querySelector(`.video-tab[data-video="${nextType}"]`);
+
+                // 탭 전환
+                videoTabs.forEach((t) => t.classList.remove("active"));
+                nextTab.classList.add("active");
+
+                // 영상 변경 및 재생
+                heroVideo.src = videoMap[nextType];
+                heroVideo.load();
+                heroVideo.play();
             });
 
             // 이미지 모달 기능
