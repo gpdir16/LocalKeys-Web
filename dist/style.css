@@ -904,6 +904,11 @@ a:hover {
     color: #888;
 }
 
+/* Typeform 임베드 여백 */
+.roadmap-item [data-tf-live] {
+    margin-top: 16px;
+}
+
 @media (max-width: 768px) {
     .roadmap-container {
         flex-direction: column;
