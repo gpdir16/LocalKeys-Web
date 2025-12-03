@@ -7,7 +7,7 @@
         <title>LocalKeys - Download</title>
         <meta name="description" content="Download LocalKeys - Local-based secret manager" />
 
-        <link rel="canonical" href="https://localkeys.privatestater.com/update/">
+        <link rel="canonical" href="https://localkeys.privatestater.com/update/" />
 
         <link href="http://cdn.jsdelivr.net/gh/joungkyun/font-d2coding/d2coding.css" rel="stylesheet" type="text/css" />
         <link rel="stylesheet" href="/style.css" />
@@ -46,41 +46,84 @@
         </header>
 
         <div class="container">
-            <section class="hero">
-                <h1><span class="glow-text">Download LocalKeys</span></h1>
-                <p>
-                    Thank you for purchasing LocalKeys!<br />
-                    Select your platform to download the latest version.
-                </p>
+            <div class="update-layout">
+                <section class="update-download">
+                    <h1><span class="glow-text">Download LocalKeys</span></h1>
+                    <p>
+                        Thank you for purchasing LocalKeys!<br />
+                        Select your platform to download the latest version.
+                    </p>
 
-                <div class="download-options">
-                    <a id="download-mac" href="#" class="btn btn-primary">Download for macOS</a>
-                    <a id="download-win" href="#" class="btn btn-primary">Download for Windows</a>
-                </div>
+                    <div class="download-options">
+                        <a id="download-mac" href="#" class="btn btn-primary">Download for macOS</a>
+                        <a id="download-win" href="#" class="btn btn-primary">Download for Windows</a>
+                    </div>
 
-                <p class="download-info">
-                    Current Version: <strong id="current-version">Loading...</strong><br />
-                    If you haven't purchased yet, <a href="https://id.privatestater.com/buy?product=localkeys">buy here</a>.
-                </p>
-            </section>
+                    <p class="download-info">
+                        Current Version: <strong id="current-version">Loading...</strong><br />
+                        If you haven't purchased yet, <a href="https://id.privatestater.com/buy?product=localkeys">buy here</a>.
+                    </p>
+                </section>
+
+                <aside class="update-notes">
+                    <h2>Update Notes</h2>
+                    <div id="update-notes-content">
+                        <div class="update-note-loading">Loading...</div>
+                    </div>
+                </aside>
+            </div>
         </div>
 
         <script>
-            // version API에서 버전 정보를 가져와 다운로드 링크 설정
+            // version API에서 버전 정보를 가져와 다운로드 링크 설정 및 업데이트 노트 로드
             async function loadVersion() {
                 try {
-                    const response = await fetch('/api/version');
+                    const response = await fetch("/api/version");
                     const data = await response.json();
                     const version = data.version;
 
                     // 버전 표시 업데이트
-                    document.getElementById('current-version').textContent = version;
+                    document.getElementById("current-version").textContent = version;
 
                     // 다운로드 링크 업데이트 (R2 프록시 API 사용)
-                    document.getElementById('download-mac').href = `/api/download/macos/${version}`;
-                    document.getElementById('download-win').href = `/api/download/windows/${version}`;
+                    document.getElementById("download-mac").href = `/api/download/macos/${version}`;
+                    document.getElementById("download-win").href = `/api/download/windows/${version}`;
+
+                    // 업데이트 노트 로드
+                    loadUpdateNotes(version);
                 } catch (error) {
-                    document.getElementById('current-version').textContent = 'Error loading version';
+                    document.getElementById("current-version").textContent = "Error loading version";
+                    document.getElementById("update-notes-content").innerHTML = '<div class="update-note-error">Failed to load update notes</div>';
+                }
+            }
+
+            // 업데이트 노트 로드
+            async function loadUpdateNotes(version) {
+                try {
+                    const response = await fetch(`/api/notes/en/${version}`);
+
+                    if (!response.ok) {
+                        throw new Error("Failed to load notes");
+                    }
+
+                    const noteText = await response.text();
+
+                    // 텍스트를 줄바꿈 기준으로 파싱하여 리스트로 표시
+                    const lines = noteText.split("\n").filter((line) => line.trim() !== "");
+
+                    let html = `<div class="update-note-item">
+                        <div class="update-note-version">v${version}</div>
+                        <ul class="update-note-list">`;
+
+                    lines.forEach((line) => {
+                        html += `<li>${line.trim()}</li>`;
+                    });
+
+                    html += `</ul></div>`;
+
+                    document.getElementById("update-notes-content").innerHTML = html;
+                } catch (error) {
+                    document.getElementById("update-notes-content").innerHTML = '<div class="update-note-error">No update notes available</div>';
                 }
             }
 
