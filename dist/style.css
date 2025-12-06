@@ -1160,6 +1160,100 @@ a:hover {
     cursor: not-allowed;
 }
 
+.mac-install-why-link {
+    background: none;
+    border: none;
+    color: dodgerblue;
+    text-decoration: underline;
+    cursor: pointer;
+    padding: 0;
+    font-size: 0.9em;
+    margin-top: 15px;
+    display: inline-block;
+}
+
+.mac-install-why-link:hover {
+    color: #1a7fd4;
+}
+
+/* Apple 개발자 프로그램 안내 모달 */
+.why-modal {
+    display: none;
+    position: fixed;
+    z-index: 3000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.why-modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.why-modal-content {
+    background-color: #202020;
+    border: 1px solid var(--color-border);
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.why-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.why-modal-title {
+    font-size: 1.5em;
+    color: dodgerblue;
+    margin: 0;
+}
+
+.why-modal-close {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.why-modal-close:hover {
+    color: #fff;
+}
+
+.why-modal-body {
+    color: #bbb;
+    line-height: 1.6;
+}
+
+.why-modal-body p {
+    margin-bottom: 15px;
+}
+
+.why-modal-body strong {
+    color: #fff;
+}
+
+.why-modal-footer {
+    margin-top: 25px;
+    text-align: center;
+}
+
 /* 반응형 */
 @media (max-width: 900px) {
     .guide-layout {
