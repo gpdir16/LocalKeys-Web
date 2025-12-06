@@ -1,16 +1,132 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset
+      xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+      xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+      xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
+            http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
+<!-- created with Free Online Sitemap Generator www.xml-sitemaps.com -->
 
-    <url>
-        <loc>https://localkeys.privatestater.com/</loc>
-        <lastmod>2025-07-23</lastmod>
-        <priority>1.0</priority>
-    </url>
 
-    <url>
-        <loc>https://localkeys.privatestater.com/pricing</loc>
-        <lastmod>2025-07-23</lastmod>
-        <priority>1.0</priority>
-    </url>
+<url>
+  <loc>https://localkeys.privatestater.com/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>1.00</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/ko/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/pricing/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/guide/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/update/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/guide/quick-start/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/guide/security/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.80</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/ko/pricing/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/ko/guide/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/ko/update/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/ko/guide/quick-start/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/ko/guide/security/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/guide/installation/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/guide/access-control/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/guide/gui/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/guide/cli/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/guide/backup/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/guide/faq/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.64</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/ko/guide/installation/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/ko/guide/access-control/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/ko/guide/gui/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/ko/guide/cli/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/ko/guide/backup/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+<url>
+  <loc>https://localkeys.privatestater.com/ko/guide/faq/</loc>
+  <lastmod>2025-12-06T07:41:52+00:00</lastmod>
+  <priority>0.51</priority>
+</url>
+
 
 </urlset>
