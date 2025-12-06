@@ -102,6 +102,27 @@
                         <button class="btn btn-secondary" id="cancelDownload">Cancel</button>
                         <button class="btn btn-primary" id="confirmDownload" disabled>Download</button>
                     </div>
+                    <button class="mac-install-why-link" id="whyButton">Why is this required?</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Apple 개발자 프로그램 안내 모달 -->
+        <div class="why-modal" id="whyModal">
+            <div class="why-modal-content">
+                <div class="why-modal-header">
+                    <h2 class="why-modal-title">Why is this required?</h2>
+                    <button class="why-modal-close" id="closeWhyModal">&times;</button>
+                </div>
+                <div class="why-modal-body">
+                    <p>Other applications can run without this process because they are <strong>signed by Apple</strong>. To get Apple's signature, you need to join the Apple Developer Program by paying an annual fee of $99.</p>
+                    
+                    <p>However, the problem is that this program is <strong>only available to adults</strong>, and I am still a minor.</p>
+                    
+                    <p>If you would like to inquire about this, please click the Support button in the top menu of the website to send an email.</p>
+                </div>
+                <div class="why-modal-footer">
+                    <button class="btn btn-primary" id="closeWhyModalButton">I understand</button>
                 </div>
             </div>
         </div>
@@ -115,6 +136,12 @@
             const confirmDownload = document.getElementById("confirmDownload");
             const cancelDownload = document.getElementById("cancelDownload");
             const downloadMacBtn = document.getElementById("download-mac");
+            
+            // Apple 개발자 프로그램 안내 모달 관련 변수
+            const whyModal = document.getElementById("whyModal");
+            const whyButton = document.getElementById("whyButton");
+            const closeWhyModal = document.getElementById("closeWhyModal");
+            const closeWhyModalButton = document.getElementById("closeWhyModalButton");
 
             // 모달 닫기 함수
             function closeModal() {
@@ -151,6 +178,27 @@
             macInstallModal.addEventListener("click", function(event) {
                 if (event.target === macInstallModal) {
                     closeModal();
+                }
+            });
+
+            // Apple 개발자 프로그램 안내 모달 함수
+            function openWhyModal() {
+                whyModal.classList.add("show");
+            }
+
+            function closeWhyModalFunc() {
+                whyModal.classList.remove("show");
+            }
+
+            // Apple 개발자 프로그램 안내 모달 이벤트 리스너
+            whyButton.addEventListener("click", openWhyModal);
+            closeWhyModal.addEventListener("click", closeWhyModalFunc);
+            closeWhyModalButton.addEventListener("click", closeWhyModalFunc);
+
+            // Apple 개발자 프로그램 안내 모달 바깥 클릭 시 닫기
+            whyModal.addEventListener("click", function(event) {
+                if (event.target === whyModal) {
+                    closeWhyModalFunc();
                 }
             });
 
