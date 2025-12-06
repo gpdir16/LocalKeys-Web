@@ -1025,6 +1025,141 @@ a:hover {
     }
 }
 
+/* 맥용 다운로드 설치 안내 모달 */
+.mac-install-modal {
+    display: none;
+    position: fixed;
+    z-index: 2000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(10px);
+}
+
+.mac-install-modal.show {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mac-install-modal-content {
+    background-color: #202020;
+    border: 1px solid var(--color-border);
+    padding: 30px;
+    max-width: 500px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.mac-install-modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.mac-install-modal-title {
+    font-size: 1.5em;
+    color: dodgerblue;
+    margin: 0;
+}
+
+.mac-install-modal-close {
+    background: none;
+    border: none;
+    color: #888;
+    font-size: 24px;
+    cursor: pointer;
+    padding: 0;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mac-install-modal-close:hover {
+    color: #fff;
+}
+
+.mac-install-modal-body {
+    color: #bbb;
+    line-height: 1.6;
+}
+
+.mac-install-modal-body h3 {
+    color: #fff;
+    margin-top: 20px;
+    margin-bottom: 10px;
+}
+
+.mac-install-modal-body p {
+    margin-bottom: 15px;
+}
+
+.mac-install-modal-body code {
+    background: #1a1a1a;
+    padding: 2px 6px;
+    font-family: D2Coding, monospace;
+    color: #e06c75;
+}
+
+.mac-install-modal-footer {
+    margin-top: 25px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.mac-install-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #ccc;
+}
+
+.mac-install-checkbox input[type="checkbox"] {
+    margin: 0;
+}
+
+.mac-install-modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.mac-install-modal-actions .btn {
+    padding: 10px 20px;
+    font-size: 0.95em;
+}
+
+.mac-install-modal-actions .btn-secondary {
+    background-color: #555;
+    color: #fff;
+}
+
+.mac-install-modal-actions .btn-secondary:hover {
+    background-color: #666;
+}
+
+.mac-install-modal-actions .btn-primary {
+    background-color: dodgerblue;
+    color: #fff;
+}
+
+.mac-install-modal-actions .btn-primary:hover {
+    background-color: #1a7fd4;
+}
+
+.mac-install-modal-actions .btn-primary:disabled {
+    background-color: #555;
+    color: #888;
+    cursor: not-allowed;
+}
+
 /* 반응형 */
 @media (max-width: 900px) {
     .guide-layout {
@@ -1042,5 +1177,27 @@ a:hover {
 
     .guide-content {
         padding: 20px;
+    }
+}
+
+/* 모달 반응형 */
+@media (max-width: 600px) {
+    .mac-install-modal-content {
+        padding: 20px;
+        width: 95%;
+    }
+    
+    .mac-install-modal-footer {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .mac-install-checkbox {
+        margin-bottom: 15px;
+    }
+    
+    .mac-install-modal-actions {
+        margin-left: 0;
+        justify-content: center;
     }
 }

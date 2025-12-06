@@ -74,7 +74,86 @@
             </div>
         </div>
 
+        <!-- 맥용 설치 안내 모달 -->
+        <div class="mac-install-modal" id="macInstallModal">
+            <div class="mac-install-modal-content">
+                <div class="mac-install-modal-header">
+                    <h2 class="mac-install-modal-title">macOS Installation Instructions</h2>
+                    <button class="mac-install-modal-close" id="closeMacModal">&times;</button>
+                </div>
+                <div class="mac-install-modal-body">
+                    <p>After downloading the macOS version, please follow these steps to properly install LocalKeys:</p>
+                    
+                    <h3>Step 1: Copy to Applications Folder</h3>
+                    <p>Drag the LocalKeys.app file to your Applications folder.</p>
+                    
+                    <h3>Step 2: Remove Quarantine Attribute</h3>
+                    <p>Open Terminal and run the following command to remove the quarantine attribute:</p>
+                    <p><code>xattr -cr "/Applications/LocalKeys.app"</code></p>
+                    
+                    <p>This step is required to properly run the application on macOS.</p>
+                </div>
+                <div class="mac-install-modal-footer">
+                    <div class="mac-install-checkbox">
+                        <input type="checkbox" id="confirmCheckbox">
+                        <label for="confirmCheckbox">I have read and understood the installation instructions</label>
+                    </div>
+                    <div class="mac-install-modal-actions">
+                        <button class="btn btn-secondary" id="cancelDownload">Cancel</button>
+                        <button class="btn btn-primary" id="confirmDownload" disabled>Download</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
         <script>
+            // 맥용 설치 안내 모달 관련 변수
+            let macDownloadUrl = "";
+            const macInstallModal = document.getElementById("macInstallModal");
+            const closeMacModal = document.getElementById("closeMacModal");
+            const confirmCheckbox = document.getElementById("confirmCheckbox");
+            const confirmDownload = document.getElementById("confirmDownload");
+            const cancelDownload = document.getElementById("cancelDownload");
+            const downloadMacBtn = document.getElementById("download-mac");
+
+            // 모달 닫기 함수
+            function closeModal() {
+                macInstallModal.classList.remove("show");
+                confirmCheckbox.checked = false;
+                confirmDownload.disabled = true;
+            }
+
+            // 모달 열기 함수
+            function openModal(downloadUrl) {
+                macDownloadUrl = downloadUrl;
+                macInstallModal.classList.add("show");
+            }
+
+            // 다운로드 확인 함수
+            function proceedDownload() {
+                if (macDownloadUrl) {
+                    window.location.href = macDownloadUrl;
+                    closeModal();
+                }
+            }
+
+            // 이벤트 리스너 등록
+            closeMacModal.addEventListener("click", closeModal);
+            cancelDownload.addEventListener("click", closeModal);
+            
+            confirmCheckbox.addEventListener("change", function() {
+                confirmDownload.disabled = !this.checked;
+            });
+
+            confirmDownload.addEventListener("click", proceedDownload);
+
+            // 모달 바깥 클릭 시 닫기
+            macInstallModal.addEventListener("click", function(event) {
+                if (event.target === macInstallModal) {
+                    closeModal();
+                }
+            });
+
             // version API에서 버전 정보를 가져와 다운로드 링크 설정 및 업데이트 노트 로드
             async function loadVersion() {
                 try {
@@ -86,8 +165,15 @@
                     document.getElementById("current-version").textContent = version;
 
                     // 다운로드 링크 업데이트 (R2 프록시 API 사용)
-                    document.getElementById("download-mac").href = `/api/download/macos/${version}`;
+                    const macUrl = `/api/download/macos/${version}`;
+                    document.getElementById("download-mac").href = "#";
                     document.getElementById("download-win").href = `/api/download/windows/${version}`;
+
+                    // 맥용 다운로드 버튼 클릭 시 모달 표시
+                    downloadMacBtn.addEventListener("click", function(e) {
+                        e.preventDefault();
+                        openModal(macUrl);
+                    });
 
                     // 업데이트 노트 로드
                     loadUpdateNotes(version);
