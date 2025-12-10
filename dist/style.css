@@ -572,23 +572,6 @@ a:hover {
     border-color: #555;
 }
 
-@media (max-width: 768px) {
-    .language-alert-content {
-        flex-direction: column;
-        gap: 12px;
-        text-align: center;
-    }
-
-    .language-alert-text {
-        font-size: 13px;
-    }
-
-    .language-alert-actions {
-        width: 100%;
-        justify-content: center;
-    }
-}
-
 /* 가이드 페이지 레이아웃 */
 .guide-layout {
     display: flex;
@@ -1003,28 +986,6 @@ a:hover {
     margin-top: 16px;
 }
 
-@media (max-width: 768px) {
-    .roadmap-container {
-        flex-direction: column;
-        padding-top: 0;
-        padding-left: 30px;
-    }
-
-    .roadmap-container::before {
-        width: 2px;
-        height: 100%;
-        top: 0;
-        left: 10px;
-        right: auto;
-    }
-
-    .roadmap-item::before {
-        left: -24px;
-        top: 20px;
-        transform: none;
-    }
-}
-
 /* 맥용 다운로드 설치 안내 모달 */
 .mac-install-modal {
     display: none;
@@ -1390,8 +1351,97 @@ a:hover {
 }
 
 @media (max-width: 768px) {
-    .cta-section {
+    .tabs-container {
+        scrollbar-width: none;
+    }
+
+    .tabs-container::-webkit-scrollbar {
+        display: none;
+    }
+
+    .tab {
+        padding: 8px 12px;
+        white-space: nowrap;
+    }
+
+    .tab-icon {
+        margin-right: 6px;
+    }
+
+    .container {
+        padding: 60px 15px 0 15px;
+    }
+
+    .hero {
+        padding: 80px 0 40px;
+    }
+
+    .hero h1 {
+        font-size: 2.1em;
+    }
+
+    .hero p {
+        font-size: 1.05em;
+    }
+
+    .hero > p:nth-child(2) {
+        padding-bottom: 20px;
+    }
+
+    .hero-screenshot {
+        margin-top: 60px;
+    }
+
+    .cta-buttons {
+        width: 100%;
+    }
+
+    .cta-buttons .btn-primary,
+    .cta-buttons .btn-text-link {
+        width: 100%;
+        text-align: center;
+    }
+
+    .subtitle {
+        font-size: 28px;
+        margin: 32px 0 12px;
+    }
+
+    .comparison-table th,
+    .comparison-table td {
+        padding: 12px 14px;
+        font-size: 0.95em;
+    }
+
+    .comparison-table th:first-child {
+        width: 120px;
+    }
+
+    .image-boxes-container {
         flex-direction: column;
-        align-items: flex-start;
+    }
+
+    .pricing-cards {
+        flex-direction: column;
+        gap: 16px;
+        margin-top: -20px;
+    }
+
+    .pricing-card {
+        padding: 28px 20px;
+    }
+
+    .price-amount {
+        font-size: 2.3em;
+        margin: 24px 0;
+    }
+
+    .pricing-buttons .btn,
+    .pricing-buttons .btn-text-link {
+        width: 100%;
+    }
+
+    .language-alert-text {
+        display: none;
     }
 }
