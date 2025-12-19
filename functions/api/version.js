@@ -1,6 +1,6 @@
 export async function onRequestGet(context) {
     try {
-        const LATEST_VERSION = "1.3.0";
+        const LATEST_VERSION = "1.4.0";
 
         return new Response(JSON.stringify({
             version: LATEST_VERSION
