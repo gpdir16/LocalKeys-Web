@@ -19,7 +19,9 @@ export async function onRequestGet(context) {
         },
     };
 
-    const platformConfig = fileMap[platform?.toLowerCase()];
+    // 플랫폼명 정규화 (대소문자 무관)
+    const normalizedPlatform = platform?.toLowerCase();
+    const platformConfig = fileMap[normalizedPlatform];
 
     // 유효하지 않은 플랫폼 처리
     if (!platformConfig) {
@@ -69,15 +71,23 @@ export async function onRequestGet(context) {
             );
         }
 
-        // R2 버킷에서 파일 가져오기 (버전 폴더 구조)
-        const object = await context.env.INSTALLER_BUCKET.get(platformConfig.r2Path);
+        // R2 버킷에서 파일 가져오기 (대소문자 변형 시도)
+        let object = await context.env.INSTALLER_BUCKET.get(platformConfig.r2Path);
+        
+        // windows 파일의 경우 소문자 변형도 시도
+        if (!object && normalizedPlatform === 'windows') {
+            const r2PathLowercase = `${version}/LocalKeys-windows-${version}.exe`;
+            object = await context.env.INSTALLER_BUCKET.get(r2PathLowercase);
+        }
 
         // 파일이 없는 경우
         if (!object) {
             return new Response(
                 JSON.stringify({
                     error: "File not found",
-                    r2Path: platformConfig.r2Path,
+                    attemptedPaths: normalizedPlatform === 'windows' 
+                        ? [platformConfig.r2Path, `${version}/LocalKeys-windows-${version}.exe`]
+                        : [platformConfig.r2Path],
                     hint: "R2 버킷에 해당 경로에 파일이 업로드되어 있는지 확인하세요",
                 }),
                 {
