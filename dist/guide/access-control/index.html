@@ -108,6 +108,19 @@
                 <pre><code># Only allow access to "myapp" secrets<br>localkeys run --project=myapp -- npm start</code></pre>
                 <p>Running this example will give the "npm start" process access only to secrets from the "myapp" project.</p>
 
+                <h2>Auto-approve per project</h2>
+                <p>
+                    By default every CLI request opens the approval dialog.<br />
+                    Open the project menu on the dashboard and choose "Auto-approve CLI access" to let requests for that project complete without a dialog.<br />
+                    Choose "Require CLI approval" to turn it off again.
+                </p>
+
+                <h2>Agent skill</h2>
+                <p>
+                    The dashboard settings menu has "Install Agent Skill".<br />
+                    It installs the LocalKeys skill to ~/.agents/skills/localkeys/SKILL.md so AI agents know the CLI commands and when approval is required.
+                </p>
+
                 <h2>Logs</h2>
                 <p>LocalKeys records all access requests and other security information.</p>
                 <p>To view saved logs, click the Logs button at the top of the home screen. You can delete them at any time.</p>

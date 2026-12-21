@@ -104,14 +104,28 @@
 
                 <h2>All Commands</h2>
                 <pre><code>Usage:
-    localkeys <command> [options]
+    localkeys [--vault=&lt;name&gt;] &lt;command&gt; [options]
 
 Commands:
-    run --project=<project> <command>   Run command with environment variables
-    get <project> <key>                 Get secret value
-    set <project> <key> <value>         Set secret value
+    run --project=&lt;project&gt; &lt;command&gt;   Run command with environment variables
+    get &lt;project&gt; &lt;key&gt;                 Get secret value as JSON
+    set &lt;project&gt; &lt;key&gt; &lt;value&gt;         Set secret value
     list                                List all projects
-    help                                Show this help</code></pre>
+    vaults                              List all vaults
+    help                                Show this help
+
+Options:
+    --vault=&lt;name&gt;                      Specify vault (default: System)</code></pre>
+
+                <h2>Vaults</h2>
+                <p>By default the CLI uses the System vault. Pass --vault=&lt;name&gt; before the command to use another vault.</p>
+                <pre><code>localkeys --vault=Work list
+localkeys --vault=Work get myapp API_KEY</code></pre>
+                <p>localkeys get prints JSON with value and expiresAt.</p>
+
+                <h2>Approval and agents</h2>
+                <p>By default every CLI request opens an approval dialog in the app. Open the project menu on the dashboard and choose "Auto-approve CLI access" to let requests for that project complete without a dialog.</p>
+                <p>The dashboard settings menu has "Install Agent Skill". It installs the LocalKeys skill to ~/.agents/skills/localkeys/SKILL.md so AI agents know the CLI commands and when approval is required.</p>
 
                 <nav class="guide-nav">
                     <a href="/guide/gui/">
